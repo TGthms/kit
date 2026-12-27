@@ -332,3 +332,11 @@ describe("message catalogs", () => {
     expect(leftover).toEqual([]);
   });
 });
+
+it("keeps Smart Convert descriptions within the formats actually offered",async()=>{
+ for(const locale of locales){
+   const catalog=(await import(`../../../messages/${messageFileFor(locale)}.json`)).default;
+   expect(catalog.tools["convert-hub"].summary,locale).not.toMatch(/\b(?:SQL|XML|TOML)\b/i);
+   expect(catalog.tools["pdf-compress"].note,locale).toContain("200");
+ }
+});

@@ -87,7 +87,7 @@
     "selectAll": "Pilih semua",
     "none": "Tidak ada",
     "reset": "Atur ulang",
-    "maxWidth": "Lebar maks.",
+    "maxWidth": "Sisi terpanjang (px)",
     "maxHeight": "Tinggi maks.",
     "width": "Lebar",
     "height": "Tinggi",
@@ -599,7 +599,7 @@
       "summary": "Perkecil PDF dengan merender tiap halaman sebagai JPEG pada kualitas dan ukuran yang Anda pilih — berkas lebih ringan tanpa teks yang bisa dipilih.",
       "keywords": "pdf kompres perkecil ukuran",
       "run": "Perkecil",
-      "note": "Setiap halaman menjadi gambar JPEG lalu disusun PDF baru. Teks yang bisa dicari, tautan, dan vektor hilang. Berkas bisa membesar. Cocok untuk pindaian foto, bukan kontrak yang perlu dicari.",
+      "note": "Setiap halaman menjadi gambar JPEG lalu disusun PDF baru. Teks yang bisa dicari, tautan, dan vektor hilang. Berkas bisa membesar. Cocok untuk pindaian foto, bukan kontrak yang perlu dicari. Kompresi mendukung PDF lengkap hingga 200 halaman. Pisahkan dokumen yang lebih panjang terlebih dahulu.",
       "success": "PDF yang diperkecil siap diunduh."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Konversi cerdas",
       "description": "Mendeteksi jenis berkas atau teks campuran dan mengonversi antarformat (bukan studio media).",
-      "summary": "Tempelkan isi campuran dan biarkan Kit menebak itu apa — JSON, CSV, YAML, XML, TOML, atau SQL — lalu ubah ke format lain.",
+      "summary": "Konversi cerdas · JSON, CSV, YAML · Gambar (PNG, JPEG, WebP) · ZIP",
       "keywords": "konversi hub cerdas massal json yaml csv zip gambar data",
       "run": "Konversi",
       "detect": "Terdeteksi sebagai",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Mengapa alat media mengunduh sekitar {mediaMb} MB sekali saja?",
     "faqMediaA": "Audio dan video berjalan di atas FFmpeg yang dikompilasi ke WebAssembly. Mesin itu diunduh sekali, service worker menyimpannya di cache, dan setiap berkas setelahnya memakainya ulang.",
     "faqStoredQ": "Apa yang disimpan Kit di antara kunjungan?",
-    "faqStoredA": "Hanya yang Anda izinkan: bahasa, tampilan, favorit, prasetel, dan ringkasan riwayat singkat — alat mana, kira-kira kapan, tidak pernah berkasnya. Hapus kapan saja di Pengaturan.",
+    "faqStoredA": "Bahasa · Tampilan · Favorit · Prasetel · Riwayat · Grafik tersimpan · Akses offline. Memulihkan ekspresi dan pengaturan grafik di perangkat ini. Menonaktifkan akan menghapus draf otomatis; grafik tersimpan tetap ada.",
     "faqClearQ": "Bagaimana menghapus semuanya?",
-    "faqClearA": "Hapus riwayat di Pengaturan, atau hapus data situs ini di peramban. Setelah itu, peramban ini tidak menyimpan apa pun tentang penggunaan Kit oleh Anda.",
+    "faqClearA": "Menghapus ringkasan riwayat lokal yang disimpan situs ini. Untuk menghapus semuanya, hapus data situs Kit di peramban.",
     "faqMobileQ": "Apakah bisa di ponsel?",
     "faqMobileA": "Bisa. Kit adalah PWA — buka di peramban seluler dan pasang ke layar utama untuk mendapatkan alat yang sama dengan syarat yang sama.",
     "ctaTitle": "Coba dengan sesuatu yang kecil",

@@ -663,7 +663,7 @@ describe("clear offline readiness", () => {
     // Arm the timer with fake time after the initial ready promise has settled.
     vi.useFakeTimers();
     emit({ type: "OFFLINE_STATE", state: savedState() });
-    fireEvent.click(screen.getByRole("button", { name: "Check saved files" }));
+    fireEvent.click(screen.getByRole("button", { name: en.settings.offlineCheck }));
     await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
     emit({ type: "OFFLINE_VERIFY_PROGRESS", done: 50, total: 100 });
     await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });

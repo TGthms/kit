@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "@/lib/i18n/navigation";
 import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 
@@ -17,9 +18,8 @@ export function OfflineIndicator() {
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
   if (online) return null;
   return (
-    <span
-      className="inline-flex h-5 w-5 shrink-0 items-center justify-center text-muted-foreground"
-      role="img"
+    <Link href="/settings/offline"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-muted-foreground"
       aria-label={t("offlineIndicator")}
       title={t("offlineIndicator")}
     >
@@ -33,6 +33,6 @@ export function OfflineIndicator() {
           fill="currentColor"
         />
       </svg>
-    </span>
+    </Link>
   );
 }

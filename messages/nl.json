@@ -87,7 +87,7 @@
     "selectAll": "Alles selecteren",
     "none": "Geen",
     "reset": "Herstellen",
-    "maxWidth": "Max. breedte",
+    "maxWidth": "Langste zijde (px)",
     "maxHeight": "Max. hoogte",
     "width": "Breedte",
     "height": "Hoogte",
@@ -599,7 +599,7 @@
       "summary": "Maak een pdf kleiner door elke pagina als JPEG te renderen in de gekozen kwaliteit en grootte — platter en kleiner, zonder selecteerbare tekst.",
       "keywords": "pdf comprimeren verkleinen formaat kleiner",
       "run": "Verkleinen",
-      "note": "Elke pagina wordt een JPEG-afbeelding en een nieuwe PDF. Doorzoekbare tekst, links en vectoren verdwijnen. Het bestand kan groter worden. Voor fotoscans, niet voor contracten om in te zoeken.",
+      "note": "Elke pagina wordt een JPEG-afbeelding en een nieuwe PDF. Doorzoekbare tekst, links en vectoren verdwijnen. Het bestand kan groter worden. Voor fotoscans, niet voor contracten om in te zoeken. Compressie ondersteunt volledige pdf’s tot 200 pagina’s. Splits langere documenten eerst.",
       "success": "De verkleinde PDF is klaar om te downloaden."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Slim converteren",
       "description": "Herkent gemengde bestand- of teksttypen en converteert tussen formaten (geen mediastudio).",
-      "summary": "Plak gemengde inhoud en laat Kit bepalen wat het is — JSON, CSV, YAML, XML, TOML of SQL — en zet het om naar een ander formaat.",
+      "summary": "Slim converteren · JSON, CSV, YAML · Afbeeldingen (PNG, JPEG, WebP) · ZIP",
       "keywords": "converteren hub slim batch json yaml csv zip afbeelding gegevens",
       "run": "Converteren",
       "detect": "Herkend als",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Waarom downloadt het mediahulpmiddel eenmalig ongeveer {mediaMb} MB?",
     "faqMediaA": "Audio en video draaien op FFmpeg, gecompileerd naar WebAssembly. Die engine wordt één keer gedownload, de service worker cachet die, en elk bestand daarna hergebruikt die.",
     "faqStoredQ": "Wat bewaart Kit tussen bezoeken?",
-    "faqStoredA": "Alleen waarmee je akkoord gaat: taal, weergave, favorieten, presets en een korte geschiedenissamenvatting — welk hulpmiddel, grofweg wanneer, nooit het bestand. Wis de geschiedenis op elk moment in Instellingen.",
+    "faqStoredA": "Taal · Weergave · Favorieten · Voorinstellingen · Geschiedenis · Opgeslagen grafieken · Offline toegang. Herstelt uitdrukkingen en grafiekinstellingen op dit apparaat. Uitschakelen wist automatische concepten; opgeslagen grafieken blijven behouden.",
     "faqClearQ": "Hoe wis ik alles?",
-    "faqClearA": "Wis geschiedenis in Instellingen, of verwijder de gegevens van deze site in je browser. Daarna bevat deze browser niets over je gebruik van Kit.",
+    "faqClearA": "Verwijdert lokale geschiedenissamenvattingen die deze site bewaart. Verwijder de sitegegevens van Kit in je browser om alles te wissen.",
     "faqMobileQ": "Werkt het op een telefoon?",
     "faqMobileA": "Ja. Kit is een progressieve web-app — open die in een mobiele browser en installeer die op je startscherm, voor dezelfde hulpmiddelen onder dezelfde voorwaarden.",
     "ctaTitle": "Probeer het met iets kleins",

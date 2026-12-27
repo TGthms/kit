@@ -87,7 +87,7 @@
     "selectAll": "Markera alla",
     "none": "Ingen",
     "reset": "Återställ",
-    "maxWidth": "Maxbredd",
+    "maxWidth": "Längsta sida (px)",
     "maxHeight": "Maxhöjd",
     "width": "Bredd",
     "height": "Höjd",
@@ -599,7 +599,7 @@
       "summary": "Minska en pdf genom att rendera varje sida som JPEG i den kvalitet och storlek du väljer — plattare och mindre, utan markerbar text.",
       "keywords": "pdf komprimera minska storlek mindre",
       "run": "Krymp",
-      "note": "Varje sida blir en JPEG-bild och ett nytt PDF. Sökbar text, länkar och vektorer försvinner. Filen kan bli större. För bildskanningar, inte avtal du behöver söka i.",
+      "note": "Varje sida blir en JPEG-bild och ett nytt PDF. Sökbar text, länkar och vektorer försvinner. Filen kan bli större. För bildskanningar, inte avtal du behöver söka i. Komprimering stöder hela PDF-filer med upp till 200 sidor. Dela längre dokument först.",
       "success": "Den krympta PDF:en är klar att ladda ner."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Smart konvertering",
       "description": "Identifierar blandade fil- eller texttyper och konverterar mellan format (ingen mediastudio).",
-      "summary": "Klistra in blandat innehåll och låt Kit avgöra vad det är — JSON, CSV, YAML, XML, TOML eller SQL — och gör om det till ett annat format.",
+      "summary": "Smart konvertering · JSON, CSV, YAML · Bilder (PNG, JPEG, WebP) · ZIP",
       "keywords": "konvertera hub smart batch json yaml csv zip bild data",
       "run": "Konvertera",
       "detect": "Identifierad som",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Varför hämtar mediaverktyget ungefär {mediaMb} MB en gång?",
     "faqMediaA": "Ljud och video körs på FFmpeg, kompilerat till WebAssembly. Motorn hämtas en gång, service workern cachar den, och varje fil därefter återanvänder den.",
     "faqStoredQ": "Vad lagrar Kit mellan besök?",
-    "faqStoredA": "Bara det du har samtyckt till: språk, utseende, favoriter, förval och en kort historiksammanfattning — vilket verktyg, ungefär när, aldrig filen. Rensa historiken när som helst i Inställningar.",
+    "faqStoredA": "Språk · Utseende · Favoriter · Förinställningar · Historik · Sparade grafer · Offlineåtkomst. Återställer uttryck och grafinställningar på den här enheten. Avstängning raderar automatiska utkast; sparade grafer behålls.",
     "faqClearQ": "Hur raderar jag allt?",
-    "faqClearA": "Rensa historiken i Inställningar, eller ta bort den här sajtens data i din webbläsare. Därefter innehåller webbläsaren inget om din användning av Kit.",
+    "faqClearA": "Tar bort lokala historiksammanfattningar som den här webbplatsen sparar. Radera webbplatsdata för Kit i webbläsaren för att ta bort allt.",
     "faqMobileQ": "Fungerar det på en mobil?",
     "faqMobileA": "Ja. Kit är en progressiv webbapp — öppna den i en mobilwebbläsare och installera den på din startskärm för samma verktyg på samma villkor.",
     "ctaTitle": "Prova med något litet",

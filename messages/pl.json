@@ -87,7 +87,7 @@
     "selectAll": "Zaznacz wszystko",
     "none": "Żadne",
     "reset": "Resetuj",
-    "maxWidth": "Maks. szerokość",
+    "maxWidth": "Dłuższy bok (px)",
     "maxHeight": "Maks. wysokość",
     "width": "Szerokość",
     "height": "Wysokość",
@@ -599,7 +599,7 @@
       "summary": "Zmniejsz plik PDF, renderując każdą stronę jako JPEG w wybranej jakości i rozmiarze — lżejszy dokument bez tekstu do zaznaczenia.",
       "keywords": "pdf kompresuj zmniejsz rozmiar mniejszy",
       "run": "Zmniejsz",
-      "note": "Każda strona staje się obrazem JPEG i nowym PDF. Znika tekst do wyszukiwania, łącza i wektory. Plik może urosnąć. Do skanów zdjęć, nie do umów, w których trzeba szukać.",
+      "note": "Każda strona staje się obrazem JPEG i nowym PDF. Znika tekst do wyszukiwania, łącza i wektory. Plik może urosnąć. Do skanów zdjęć, nie do umów, w których trzeba szukać. Kompresja obsługuje całe pliki PDF do 200 stron. Najpierw podziel dłuższe dokumenty.",
       "success": "Zmniejszony PDF jest gotowy do pobrania."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Inteligentna konwersja",
       "description": "Wykrywa mieszane typy plików lub tekstu i konwertuje między formatami (to nie studio multimediów).",
-      "summary": "Wklej mieszaną treść i pozwól Kitowi rozpoznać, czym jest — JSON, CSV, YAML, XML, TOML czy SQL — a potem zmień format.",
+      "summary": "Inteligentna konwersja · JSON, CSV, YAML · Obrazy (PNG, JPEG, WebP) · ZIP",
       "keywords": "konwersja hub inteligentny wsad json yaml csv zip obraz dane",
       "run": "Konwertuj",
       "detect": "Wykryto jako",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Dlaczego narzędzie multimedialne raz pobiera około {mediaMb} MB?",
     "faqMediaA": "Dźwięk i wideo działają na FFmpeg skompilowanym do WebAssembly. Ten silnik pobiera się raz, service worker zapisuje go w pamięci podręcznej, a każdy kolejny plik używa go ponownie.",
     "faqStoredQ": "Co Kit przechowuje między wizytami?",
-    "faqStoredA": "Tylko to, na co się zgodzisz: język, wygląd, ulubione, ustawienia i krótkie podsumowanie historii — które narzędzie, mniej więcej kiedy, nigdy plik. Wyczyścisz to w każdej chwili w Ustawieniach.",
+    "faqStoredA": "Język · Wygląd · Ulubione · Presety · Historia · Zapisane wykresy · Dostęp offline. Przywraca wyrażenia i ustawienia wykresów na tym urządzeniu. Wyłączenie usuwa automatyczne szkice; zapisane wykresy pozostają.",
     "faqClearQ": "Jak skasować wszystko?",
-    "faqClearA": "Wyczyść historię w Ustawieniach albo usuń dane tej witryny w przeglądarce. Po tym przeglądarka nie przechowuje niczego o twoim korzystaniu z Kit.",
+    "faqClearA": "Usuwa lokalne podsumowania historii zapisane przez tę witrynę. Aby usunąć wszystko, wyczyść dane witryny Kit w przeglądarce.",
     "faqMobileQ": "Czy to działa na telefonie?",
     "faqMobileA": "Tak. Kit to progresywna aplikacja internetowa — otwórz ją w przeglądarce w telefonie i zainstaluj na ekranie głównym. Te same narzędzia na tych samych warunkach.",
     "ctaTitle": "Wypróbuj na czymś małym",

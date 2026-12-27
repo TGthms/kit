@@ -87,7 +87,7 @@
     "selectAll": "Összes kijelölése",
     "none": "Egyik sem",
     "reset": "Visszaállítás",
-    "maxWidth": "Max. szélesség",
+    "maxWidth": "Hosszabb oldal (px)",
     "maxHeight": "Max. magasság",
     "width": "Szélesség",
     "height": "Magasság",
@@ -599,7 +599,7 @@
       "summary": "PDF kisebbítése, ha minden oldalt JPEG-ként rajzol ki a választott minőségben és méretben — könnyebb fájl jelölhető szöveg nélkül.",
       "keywords": "pdf tömörítés csökkentés méret kisebb",
       "run": "Kicsinyítés",
-      "note": "Minden oldal JPEG-kép lesz, majd új PDF készül. A kereshető szöveg, a hivatkozások és a vektorok eltűnnek. A fájl nőhet. Fénykép-szkenneléshez való, nem kereshető szerződésekhez.",
+      "note": "Minden oldal JPEG-kép lesz, majd új PDF készül. A kereshető szöveg, a hivatkozások és a vektorok eltűnnek. A fájl nőhet. Fénykép-szkenneléshez való, nem kereshető szerződésekhez. A tömörítés legfeljebb 200 oldalas teljes PDF-eket támogat. A hosszabb dokumentumokat előbb bontsa részekre.",
       "success": "A kicsinyített PDF letölthető."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Okos átalakítás",
       "description": "Vegyes fájl- vagy szövegtípusok felismerése és konverzió formátumok között (nem médiastúdió).",
-      "summary": "Vegyes tartalom beillesztése, és a Kit kitalálja, mi az — JSON, CSV, YAML, XML, TOML vagy SQL —, majd átalakítja más formátumba.",
+      "summary": "Okos átalakítás · JSON, CSV, YAML · Képek (PNG, JPEG, WebP) · ZIP",
       "keywords": "átalakítás hub okos köteg json yaml csv zip kép adat",
       "run": "Átalakítás",
       "detect": "Felismerve mint",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Miért tölt le a médiaeszköz egyszer nagyjából {mediaMb} MB-ot?",
     "faqMediaA": "A hang és a videó WebAssembly-re fordított FFmpegen fut. Ezt a motort egyszer tölti le a rendszer, a service worker gyorsítótárazza, és minden további fájl újra felhasználja.",
     "faqStoredQ": "Mit tárol a Kit a látogatások között?",
-    "faqStoredA": "Csak azt, amibe beleegyezel: nyelv, megjelenés, kedvencek, előbeállítások és egy rövid előzményösszegzés — melyik eszköz, nagyjából mikor, sosem a fájl. Bármikor törölheted a Beállításokban.",
+    "faqStoredA": "Nyelv · Megjelenés · Kedvencek · Előbeállítások · Előzmények · Mentett grafikonok · Offline hozzáférés. Visszaállítja a kifejezéseket és a grafikonbeállításokat ezen az eszközön. Kikapcsolása törli az automatikus piszkozatokat; a mentett grafikonok megmaradnak.",
     "faqClearQ": "Hogyan törölhetek mindent?",
-    "faqClearA": "Töröld az előzményt a Beállításokban, vagy töröld a webhely adatait a böngésződben. Utána a böngészőben semmi nem marad a Kit használatáról.",
+    "faqClearA": "Eltávolítja az oldal által tárolt helyi előzmény-összefoglalókat. Minden adat törléséhez töröld a Kit webhelyadatait a böngészőben.",
     "faqMobileQ": "Működik telefonon is?",
     "faqMobileA": "Igen. A Kit egy progresszív webalkalmazás — nyisd meg mobilböngészőben, és telepítsd a kezdőképernyőre. Ugyanazok az eszközök, ugyanazokkal a feltételekkel.",
     "ctaTitle": "Próbáld ki valami kicsin",

@@ -87,7 +87,7 @@
     "selectAll": "全選",
     "none": "無",
     "reset": "重置",
-    "maxWidth": "最大宽度",
+    "maxWidth": "最長邊 (px)",
     "maxHeight": "最大高度",
     "width": "宽度",
     "height": "高度",
@@ -599,7 +599,7 @@
       "summary": "把每頁按你選的畫質和尺寸算繪成 JPEG 來壓縮 PDF——檔案更小，代價是文字不能再選取。",
       "keywords": "pdf 壓縮 體積 瘦身",
       "run": "縮小",
-      "note": "每一頁都會變成 JPEG 圖片再組成新的 PDF。可搜尋的文字、連結與向量會消失。檔案可能變大。適合照片掃描，不適合仍需檢索的合約。",
+      "note": "每一頁都會變成 JPEG 圖片再組成新的 PDF。可搜尋的文字、連結與向量會消失。檔案可能變大。適合照片掃描，不適合仍需檢索的合約。 壓縮支援不超過 200 頁的完整 PDF。請先分割較長的文件。",
       "success": "縮小後的 PDF 可以下載了。"
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "智能轉換",
       "description": "識別輸入類型，並給出合適的輸出格式建议。",
-      "summary": "貼上混雜的內容，讓 Kit 判斷它是 JSON、CSV、YAML、XML、TOML 還是 SQL，再轉成另一種格式。",
+      "summary": "智能轉換 · JSON, CSV, YAML · 圖片 (PNG, JPEG, WebP) · ZIP",
       "keywords": "轉換 智能 json yaml csv zip",
       "run": "轉換",
       "detect": "識別為",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "為什麼媒體工具要一次性下載約 {mediaMb} MB？",
     "faqMediaA": "音訊和影片跑在編譯成 WebAssembly 的 FFmpeg 上。這個引擎只下載一次，由 Service worker 快取，之後的每個檔案都重複使用它。",
     "faqStoredQ": "兩次造訪之間 Kit 存了什麼？",
-    "faqStoredA": "只有你主動選擇的內容：語言、外觀、收藏、預設集，和一份簡短的歷史摘要——用過哪個工具、大概何時，絕不是檔案。隨時可以在設定裡清空。",
+    "faqStoredA": "語言 · 外觀 · 收藏 · 預設 · 歷史记錄 · 已儲存的圖形 · 離線存取. 在此裝置上復原運算式與繪圖設定。關閉後會清除自動草稿，已儲存的圖形則會保留。",
     "faqClearQ": "怎麼把所有東西刪掉？",
-    "faqClearA": "在設定裡清空歷史，或在瀏覽器裡刪除本站資料。之後，這個瀏覽器不再保留任何你使用 Kit 的痕跡。",
+    "faqClearA": "刪除本站保存在本地的歷史摘要。 若要清除所有資料，請在瀏覽器中刪除 Kit 的網站資料。",
     "faqMobileQ": "手機上能用嗎？",
     "faqMobileA": "可以。Kit 是 PWA（漸進式網頁應用程式）——在手機瀏覽器裡打開，安裝到主畫面，同樣的工具，同樣的條件。",
     "ctaTitle": "拿個小檔案試試",

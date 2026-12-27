@@ -1,5 +1,7 @@
 "use client";
 
+import {toolPathSegment} from "@/lib/navigation/routes";
+import { useFavoritesStore } from "@/stores/favorites-store";
 import { Figure, ReadyTick, formatBytes } from "./offline-status-parts";
 import { recordDiagnostic } from "@/lib/pwa/diagnostics";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -188,6 +190,8 @@ export function OfflineAccess() {
     }).catch(() => undefined);
   }, []);
 
+  const favorites = useFavoritesStore(s => s.ids);
+  const nav = useTranslations("nav");
   const checkStatus = useCallback(() => {
     setChecking(true);
     setReportError(false);
@@ -531,6 +535,8 @@ export function OfflineAccess() {
             </span>
             <div className="min-w-0 space-y-1">
               <h2 className="text-lg font-semibold tracking-tight">{statusTitle}</h2>
+              {state?.verifiedAt && readiness.ready && !checking && !reportError ? <p className="type-caption text-muted-foreground">✓ {new Date(state.verifiedAt).toLocaleString(locale)} · v{state.version}</p> : null}
+              {needsRepair && state?.plan && <p className="type-caption">{state.plan.tools.filter(id=>state.plan?.locales.some(language=>!state.toolPages?.[language]?.includes(toolPathSegment(id)))).map(id => ttools(id+".name")).join(", ")}</p>}
               {checking && verificationProgress?.total ? <p className="type-caption text-muted-foreground">{tc("progress")} · {Math.min(100, Math.round(verificationProgress.done / verificationProgress.total * 100))}%</p> : null}
               {!summaryWaiting && !reportError ? <p className="type-body text-muted-foreground">{needsRepair ? t("offlineRepair") : readiness.ready ? t("offlineSummary", { count: readiness.usable.size, language: localeNames[locale] }) : t("offlineAccessDesc")}</p> : null}
             </div>
@@ -557,6 +563,11 @@ export function OfflineAccess() {
               {needsRepair && !newerRelease ? <Wrench className="me-2 h-4 w-4" /> : <Download className="me-2 h-4 w-4" />}
               {newerRelease || planState === "stale" ? t("reviewUpdate") : needsRepair ? t("offlineRepairAction") : tc("download")}
             </Button> : null}
+            {favorites.length > 0 && !newerRelease && !draft && <Button variant="outline" disabled={busy || checking} onClick={() => {
+              const saved = state?.plan ?? plan;
+              const chosen = tools.filter(tool => favorites.includes(tool.id) || saved?.tools.includes(tool.id));
+              void runDownload({ locales: saved?.locales ?? [locale], tools: chosen.map(tool => tool.id), pages: saved?.pages ?? selectedPages, engines: saved?.engines || chosen.some(tool => ["pdf","audio","video"].includes(tool.category)) });
+            }}>{tc("download")} · {nav("favorites")}</Button>}
             <Button variant="outline" onClick={checkStatus} disabled={busy || checking}><RefreshCw className={cn("me-2 h-4 w-4", checking && "animate-spin")} />{reportError ? tc("retry") : t("offlineCheck")}</Button>
             {(download.status === "error" || download.status === "canceled") && retrySelection ? <Button variant="ghost" onClick={() => void runDownload(retrySelection)} disabled={busy}>{tc("retry")}</Button> : null}
             {download.status === "running" ? <Button variant="ghost" onClick={cancelDownload} disabled={download.phase === "applying"}><X className="me-2 h-4 w-4" />{tc("cancel")}</Button> : null}

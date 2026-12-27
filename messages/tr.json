@@ -87,7 +87,7 @@
     "selectAll": "Tümünü seç",
     "none": "Hiçbiri",
     "reset": "Sıfırla",
-    "maxWidth": "En fazla genişlik",
+    "maxWidth": "Uzun kenar (px)",
     "maxHeight": "En fazla yükseklik",
     "width": "Genişlik",
     "height": "Yükseklik",
@@ -599,7 +599,7 @@
       "summary": "Her sayfayı seçtiğiniz kalitede ve boyutta JPEG olarak çizerek bir PDF’yi küçültün — seçilebilir metni olmayan daha hafif bir dosya.",
       "keywords": "pdf sıkıştır küçült boyut",
       "run": "Küçült",
-      "note": "Her sayfa JPEG görüntüye dönüşüp yeni bir PDF olur. Aranabilir metin, bağlantılar ve vektörler gider. Dosya büyüyebilir. Fotoğraf taramaları için; aranacak sözleşmeler için değil.",
+      "note": "Her sayfa JPEG görüntüye dönüşüp yeni bir PDF olur. Aranabilir metin, bağlantılar ve vektörler gider. Dosya büyüyebilir. Fotoğraf taramaları için; aranacak sözleşmeler için değil. Sıkıştırma en fazla 200 sayfalık tam PDF’leri destekler. Uzun belgeleri önce bölün.",
       "success": "Küçültülmüş PDF indirilmeye hazır."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Akıllı dönüştür",
       "description": "Karışık dosya veya metin türlerini algılar ve biçimler arasında dönüştürür (medya stüdyosu değil).",
-      "summary": "Karışık içerik yapıştırın, Kit ne olduğunu anlasın — JSON, CSV, YAML, XML, TOML ya da SQL — sonra başka bir biçime dönüştürün.",
+      "summary": "Akıllı dönüştür · JSON, CSV, YAML · Görüntüler (PNG, JPEG, WebP) · ZIP",
       "keywords": "dönüştür merkez akıllı toplu json yaml csv zip görüntü veri",
       "run": "Dönüştür",
       "detect": "Algılanan",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Medya aracı neden bir kez yaklaşık {mediaMb} MB indiriyor?",
     "faqMediaA": "Ses ve video, WebAssembly’ye derlenmiş FFmpeg üzerinde çalışır. O motor bir kez indirilir, Service worker önbelleğe alır ve sonraki her dosya onu yeniden kullanır.",
     "faqStoredQ": "Kit ziyaretler arasında ne saklar?",
-    "faqStoredA": "Yalnızca senin kabul ettiklerini: dil, görünüm, favoriler, hazır ayarlar ve kısa bir geçmiş özeti — hangi araç, kabaca ne zaman, asla dosyanın kendisi değil. Ayarlar’dan dilediğin an temizleyebilirsin.",
+    "faqStoredA": "Dil · Görünüm · Sık kullanılanlar · Hazır ayarlar · Geçmiş · Kaydedilen grafikler · Çevrimdışı erişim. Bu cihazdaki ifadeleri ve grafik ayarlarını geri yükler. Kapatıldığında otomatik taslaklar silinir; kaydedilen grafikler korunur.",
     "faqClearQ": "Her şeyi nasıl silerim?",
-    "faqClearA": "Ayarlar’da geçmişi temizle veya tarayıcıda bu sitenin verilerini sil. Bundan sonra bu tarayıcı, Kit’i nasıl kullandığına dair hiçbir şey tutmaz.",
+    "faqClearA": "Bu sitenin sakladığı yerel geçmiş özetlerini kaldırır. Her şeyi silmek için tarayıcınızdan Kit site verilerini temizleyin.",
     "faqMobileQ": "Telefonda çalışır mı?",
     "faqMobileA": "Evet. Kit bir PWA’dır (progressive web app) — mobil tarayıcıda açıp ana ekrana yüklersin; aynı araçlar, aynı koşullar.",
     "ctaTitle": "Küçük bir şeyle dene",

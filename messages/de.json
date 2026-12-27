@@ -87,7 +87,7 @@
     "selectAll": "Alle auswählen",
     "none": "Keine",
     "reset": "Zurücksetzen",
-    "maxWidth": "Max. Breite",
+    "maxWidth": "Längste Seite (px)",
     "maxHeight": "Max. Höhe",
     "width": "Breite",
     "height": "Höhe",
@@ -599,7 +599,7 @@
       "summary": "Verkleinern Sie ein PDF, indem jede Seite als JPEG in der gewählten Qualität und Größe gerendert wird — flacher und kleiner, ohne markierbaren Text.",
       "keywords": "pdf komprimieren verkleinern größe",
       "run": "Verkleinern",
-      "note": "Jede Seite wird ein JPEG-Bild und als neues PDF neu aufgebaut. Durchsuchbarer Text, Links und Vektoren entfallen. Die Datei kann größer werden. Für Foto-Scans, nicht für Verträge zum Durchsuchen.",
+      "note": "Jede Seite wird ein JPEG-Bild und als neues PDF neu aufgebaut. Durchsuchbarer Text, Links und Vektoren entfallen. Die Datei kann größer werden. Für Foto-Scans, nicht für Verträge zum Durchsuchen. Die Komprimierung unterstützt vollständige PDFs mit bis zu 200 Seiten. Längere Dokumente zuerst aufteilen.",
       "success": "Das verkleinerte PDF steht zum Download bereit."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Intelligentes Konvertieren",
       "description": "Erkennt gemischte Datei- oder Texttypen und konvertiert zwischen Formaten (kein Medienstudio).",
-      "summary": "Fügen Sie gemischten Inhalt ein, lassen Sie Kit erkennen, was es ist — JSON, CSV, YAML, XML, TOML oder SQL — und wandeln Sie es in ein anderes Format um.",
+      "summary": "Intelligentes Konvertieren · JSON, CSV, YAML · Bilder (PNG, JPEG, WebP) · ZIP",
       "keywords": "konvertieren hub intelligent stapel json yaml csv zip bild daten",
       "run": "Konvertieren",
       "detect": "Erkannt als",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Warum lädt das Medienwerkzeug einmal rund {mediaMb} MB herunter?",
     "faqMediaA": "Audio und Video laufen auf FFmpeg, kompiliert zu WebAssembly. Diese Engine wird einmal heruntergeladen, der Service Worker speichert sie zwischen, und jede weitere Datei verwendet sie wieder.",
     "faqStoredQ": "Was speichert Kit zwischen Besuchen?",
-    "faqStoredA": "Nur das, womit Sie einverstanden sind: Sprache, Darstellung, Favoriten, Vorgaben und eine kurze Verlaufszusammenfassung — welches Werkzeug, ungefähr wann, nie die Datei. Leeren Sie den Verlauf jederzeit in den Einstellungen.",
+    "faqStoredA": "Sprache · Erscheinungsbild · Favoriten · Voreinstellungen · Verlauf · Gespeicherte Graphen · Offline-Zugriff. Stellt Ausdrücke und Grapheneinstellungen auf diesem Gerät wieder her. Beim Ausschalten werden automatische Entwürfe gelöscht; gespeicherte Graphen bleiben erhalten.",
     "faqClearQ": "Wie lösche ich alles?",
-    "faqClearA": "Leeren Sie den Verlauf in den Einstellungen, oder löschen Sie die Daten dieser Website in Ihrem Browser. Danach enthält dieser Browser nichts über Ihre Nutzung von Kit.",
+    "faqClearA": "Entfernt lokale Verlaufszusammenfassungen dieser Website. Um alles zu löschen, entferne die Websitedaten für Kit im Browser.",
     "faqMobileQ": "Funktioniert es auf dem Handy?",
     "faqMobileA": "Ja. Kit ist eine Progressive Web App — öffnen Sie sie in einem mobilen Browser und installieren Sie sie auf Ihren Startbildschirm, für dieselben Werkzeuge zu denselben Bedingungen.",
     "ctaTitle": "Probieren Sie es mit etwas Kleinem aus",

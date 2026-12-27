@@ -87,7 +87,7 @@
     "selectAll": "Valitse kaikki",
     "none": "Ei yhtään",
     "reset": "Palauta",
-    "maxWidth": "Enimmäisleveys",
+    "maxWidth": "Pisin sivu (px)",
     "maxHeight": "Enimmäiskorkeus",
     "width": "Leveys",
     "height": "Korkeus",
@@ -599,7 +599,7 @@
       "summary": "Pienennä PDF-tiedostoa piirtämällä jokainen sivu JPEG-kuvana valitsemallasi laadulla ja koolla — kevyempi tiedosto ilman valittavaa tekstiä.",
       "keywords": "pdf pakkaa pienennä koko",
       "run": "Pienennä",
-      "note": "Jokainen sivu muuttuu JPEG-kuvaksi ja kootaan uudeksi PDF:ksi. Haettava teksti, linkit ja vektorit katoavat. Tiedosto voi kasvaa. Sopii valokuvaskannauksiin, ei sopimuksiin.",
+      "note": "Jokainen sivu muuttuu JPEG-kuvaksi ja kootaan uudeksi PDF:ksi. Haettava teksti, linkit ja vektorit katoavat. Tiedosto voi kasvaa. Sopii valokuvaskannauksiin, ei sopimuksiin. Pakkaus tukee kokonaisia PDF-tiedostoja, joissa on enintään 200 sivua. Jaa pidemmät asiakirjat ensin.",
       "success": "Pienennetty PDF on valmis ladattavaksi."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Älykäs muunto",
       "description": "Tunnistaa sekoitetut tiedosto- tai tekstityypit ja muuntaa formaattien välillä (ei mediastudio).",
-      "summary": "Liitä sekalaista sisältöä ja anna Kitin päätellä, mitä se on — JSON, CSV, YAML, XML, TOML tai SQL — ja muunna se toiseen muotoon.",
+      "summary": "Älykäs muunto · JSON, CSV, YAML · Kuvat (PNG, JPEG, WebP) · ZIP",
       "keywords": "muunto keskus älykäs erä json yaml csv zip kuva data",
       "run": "Muunna",
       "detect": "Tunnistettu",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Miksi mediatyökalu lataa kerran noin {mediaMb} MB?",
     "faqMediaA": "Ääni ja video toimivat WebAssemblyksi käännetyn FFmpegin päällä. Moottori ladataan kerran, service worker pitää sen välimuistissa, ja jokainen tiedosto sen jälkeen käyttää sitä uudelleen.",
     "faqStoredQ": "Mitä Kit säilyttää käyntien välillä?",
-    "faqStoredA": "Vain sen, mitä valitset käyttöön: kielen, ulkoasun, suosikit, esiasetukset ja lyhyen historiatiivistelmän — mikä työkalu, suunnilleen milloin, ei koskaan tiedostoa. Tyhjennä ne milloin tahansa Asetuksissa.",
+    "faqStoredA": "Kieli · Ulkoasu · Suosikit · Esiasetukset · Historia · Tallennetut kuvaajat · Offline-käyttö. Palauttaa lausekkeet ja kuvaaja-asetukset tällä laitteella. Poistaminen käytöstä tyhjentää automaattiset luonnokset; tallennetut kuvaajat säilyvät.",
     "faqClearQ": "Miten tyhjennän kaiken?",
-    "faqClearA": "Tyhjennä historia Asetuksissa tai poista tämän sivuston tiedot selaimestasi. Sen jälkeen tämä selain ei säilytä mitään tietoja Kitin käytöstäsi.",
+    "faqClearA": "Poistaa tällä sivustolla tallennetut paikalliset historiatiivistelmät. Poista kaikki tiedot tyhjentämällä Kitin sivustotiedot selaimessa.",
     "faqMobileQ": "Toimiiko se puhelimessa?",
     "faqMobileA": "Kyllä. Kit on PWA eli progressiivinen web-sovellus — avaa se mobiiliselaimessa ja asenna se aloitusnäytöllesi, niin saat samat työkalut samoin ehdoin.",
     "ctaTitle": "Kokeile sitä jollain pienellä",

@@ -87,7 +87,7 @@
     "selectAll": "Vybrat vše",
     "none": "Nic",
     "reset": "Obnovit",
-    "maxWidth": "Max. šířka",
+    "maxWidth": "Delší strana (px)",
     "maxHeight": "Max. výška",
     "width": "Šířka",
     "height": "Výška",
@@ -599,7 +599,7 @@
       "summary": "Zmenšit PDF vykreslením každé stránky jako JPEG v kvalitě a velikosti, kterou zvolíte — lehčí soubor bez vybíratelného textu.",
       "keywords": "pdf komprimovat zmenšit velikost menší",
       "run": "Zmenšit",
-      "note": "Každá stránka se změní na obrázek JPEG a složí do nového PDF. Prohledávatelný text, odkazy a vektory zmizí. Soubor může narůst. Hodí se na skeny, ne na smlouvy k vyhledávání.",
+      "note": "Každá stránka se změní na obrázek JPEG a složí do nového PDF. Prohledávatelný text, odkazy a vektory zmizí. Soubor může narůst. Hodí se na skeny, ne na smlouvy k vyhledávání. Komprese podporuje celé PDF s nejvýše 200 stranami. Delší dokumenty nejprve rozdělte.",
       "success": "Zmenšené PDF je připraveno ke stažení."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Chytrý převod",
       "description": "Rozpozná smíšené typy souborů nebo textu a převádí mezi formáty (není to mediální studio).",
-      "summary": "Vložit smíšený obsah a nechat Kit rozpoznat, co to je — JSON, CSV, YAML, XML, TOML nebo SQL — a převést ho do jiného formátu.",
+      "summary": "Chytrý převod · JSON, CSV, YAML · Obrázky (PNG, JPEG, WebP) · ZIP",
       "keywords": "převod hub chytrý dávka json yaml csv zip obrázek data",
       "run": "Převést",
       "detect": "Rozpoznáno jako",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Proč si nástroj pro média jednou stáhne asi {mediaMb} MB?",
     "faqMediaA": "Zvuk a video běží na FFmpeg zkompilovaném do WebAssembly. Ten motor se stáhne jednou, service worker si ho uloží do mezipaměti, a každý další soubor ho znovu použije.",
     "faqStoredQ": "Co Kit ukládá mezi návštěvami?",
-    "faqStoredA": "Jen to, s čím souhlasíte: jazyk, vzhled, oblíbené, předvolby a krátké shrnutí historie — který nástroj, zhruba kdy, nikdy ne soubor. Vymažete to kdykoli v Nastavení.",
+    "faqStoredA": "Jazyk · Vzhled · Oblíbené · Předvolby · Historie · Uložené grafy · Přístup offline. Obnoví výrazy a nastavení grafů na tomto zařízení. Vypnutí smaže automatické koncepty; uložené grafy zůstanou.",
     "faqClearQ": "Jak smažu všechno?",
-    "faqClearA": "Vymažte historii v Nastavení, nebo smažte data tohoto webu v prohlížeči. Potom prohlížeč neobsahuje nic o tom, jak jste Kit používali.",
+    "faqClearA": "Odstraní místní souhrny historie uložené touto stránkou. Pro úplné vymazání odstraňte v prohlížeči data webu Kit.",
     "faqMobileQ": "Funguje to na telefonu?",
     "faqMobileA": "Ano. Kit je progresivní webová aplikace — otevřete ji v mobilním prohlížeči a nainstalujte na domovskou obrazovku. Stejné nástroje za stejných podmínek.",
     "ctaTitle": "Vyzkoušejte to na něčem malém",

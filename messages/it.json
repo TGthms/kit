@@ -87,7 +87,7 @@
     "selectAll": "Seleziona tutto",
     "none": "Nessuno",
     "reset": "Reimposta",
-    "maxWidth": "Larghezza max",
+    "maxWidth": "Lato maggiore (px)",
     "maxHeight": "Altezza max",
     "width": "Larghezza",
     "height": "Altezza",
@@ -599,7 +599,7 @@
       "summary": "Riduci un PDF convertendo ogni pagina in JPEG con la qualità e la dimensione scelte: un file più leggero e senza testo selezionabile.",
       "keywords": "pdf comprimere ridurre dimensioni più piccolo",
       "run": "Riduci",
-      "note": "Ogni pagina diventa un’immagine JPEG e un nuovo PDF. Testo ricercabile, link e vettori spariscono. Il file può ingrandirsi. Per scansioni fotografiche, non per contratti da cercare.",
+      "note": "Ogni pagina diventa un’immagine JPEG e un nuovo PDF. Testo ricercabile, link e vettori spariscono. Il file può ingrandirsi. Per scansioni fotografiche, non per contratti da cercare. La compressione supporta PDF completi fino a 200 pagine. Dividi prima i documenti più lunghi.",
       "success": "Il PDF ridotto è pronto per il download."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Conversione intelligente",
       "description": "Rileva tipi di file o testo misti e converte tra formati (non è uno studio media).",
-      "summary": "Incolla contenuto misto e lascia che Kit capisca cos’è — JSON, CSV, YAML, XML, TOML o SQL — poi convertilo in un altro formato.",
+      "summary": "Conversione intelligente · JSON, CSV, YAML · Immagini (PNG, JPEG, WebP) · ZIP",
       "keywords": "convertire hub intelligente lotto json yaml csv zip immagine dati",
       "run": "Converti",
       "detect": "Rilevato come",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Perché lo strumento audio e video scarica circa {mediaMb} MB una volta sola?",
     "faqMediaA": "Audio e video girano su FFmpeg compilato in WebAssembly. Quel motore si scarica una volta, il service worker lo mette in cache e ogni file successivo lo riutilizza.",
     "faqStoredQ": "Cosa conserva Kit tra le visite?",
-    "faqStoredA": "Solo ciò che accetti: lingua, aspetto, preferiti, preimpostazioni e un breve riassunto della cronologia — quale strumento, più o meno quando, mai il file. Cancella quando vuoi in Impostazioni.",
+    "faqStoredA": "Lingua · Aspetto · Preferiti · Preimpostazioni · Cronologia · Grafici salvati · Accesso offline. Ripristina espressioni e impostazioni dei grafici su questo dispositivo. Disattivando questa opzione si eliminano le bozze automatiche; i grafici salvati restano.",
     "faqClearQ": "Come cancello tutto?",
-    "faqClearA": "Svuota la cronologia in Impostazioni, o cancella i dati di questo sito nel browser. Dopo di che, questo browser non conserva nulla del tuo uso di Kit.",
+    "faqClearA": "Rimuove i riepiloghi della cronologia salvati in locale da questo sito. Per eliminare tutto, cancella i dati del sito di Kit nel browser.",
     "faqMobileQ": "Funziona su un telefono?",
     "faqMobileA": "Sì. Kit è una progressive web app — aprila in un browser mobile e installala nella schermata Home, per avere gli stessi strumenti alle stesse condizioni.",
     "ctaTitle": "Provalo con qualcosa di piccolo",

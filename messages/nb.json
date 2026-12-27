@@ -87,7 +87,7 @@
     "selectAll": "Velg alle",
     "none": "Ingen",
     "reset": "Tilbakestill",
-    "maxWidth": "Maks. bredde",
+    "maxWidth": "Lengste side (px)",
     "maxHeight": "Maks. høyde",
     "width": "Bredde",
     "height": "Høyde",
@@ -599,7 +599,7 @@
       "summary": "Gjør en PDF mindre ved å gjengi hver side som JPEG i kvaliteten og størrelsen du velger — et lettere, flatere dokument uten markerbar tekst.",
       "keywords": "pdf komprimere redusere størrelse mindre",
       "run": "Krymp",
-      "note": "Hver side blir et JPEG-bilde og settes sammen til en ny PDF. Søkbar tekst, lenker og vektorer forsvinner. Filen kan bli større. For bildeskann, ikke kontrakter du skal søke i.",
+      "note": "Hver side blir et JPEG-bilde og settes sammen til en ny PDF. Søkbar tekst, lenker og vektorer forsvinner. Filen kan bli større. For bildeskann, ikke kontrakter du skal søke i. Komprimering støtter hele PDF-filer på opptil 200 sider. Del lengre dokumenter først.",
       "success": "Den krympede PDF-en er klar til nedlasting."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Smart konvertering",
       "description": "Oppdager blandede fil- eller teksttyper og konverterer på tvers av formater (ikke et mediastudio).",
-      "summary": "Lim inn blandet innhold og la Kit finne ut hva det er — JSON, CSV, YAML, XML, TOML eller SQL — og konverter det til et annet format.",
+      "summary": "Smart konvertering · JSON, CSV, YAML · Bilder (PNG, JPEG, WebP) · ZIP",
       "keywords": "konvertere hub smart batch json yaml csv zip bilde data",
       "run": "Konverter",
       "detect": "Oppdaget som",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Hvorfor laster mediaverktøyet ned omtrent {mediaMb} MB én gang?",
     "faqMediaA": "Lyd og video kjører på FFmpeg, kompilert til WebAssembly. Motoren lastes ned én gang, service workeren lagrer den i hurtiglageret, og hver fil etterpå gjenbruker den.",
     "faqStoredQ": "Hva lagrer Kit mellom besøk?",
-    "faqStoredA": "Bare det du har samtykket til: språk, utseende, favoritter, forhåndsinnstillinger og et kort historikksammendrag — hvilket verktøy, omtrent når, aldri filen. Tøm historikken når som helst i Innstillinger.",
+    "faqStoredA": "Språk · Utseende · Favoritter · Forhåndsinnstillinger · Historikk · Lagrede grafer · Frakoblet tilgang. Gjenoppretter uttrykk og grafinnstillinger på denne enheten. Når det slås av, slettes automatiske utkast; lagrede grafer beholdes.",
     "faqClearQ": "Hvordan sletter jeg alt?",
-    "faqClearA": "Tøm historikk i Innstillinger, eller slett dataene til dette nettstedet i nettleseren din. Etterpå inneholder nettleseren din ingenting om bruken din av Kit.",
+    "faqClearA": "Fjerner lokale historikksammendrag som dette nettstedet lagrer. Slett nettstedsdata for Kit i nettleseren for å fjerne alt.",
     "faqMobileQ": "Fungerer det på en telefon?",
     "faqMobileA": "Ja. Kit er en progressiv webapp — åpne den i en mobilnettleser og installer den på hjemskjermen din for de samme verktøyene på de samme vilkårene.",
     "ctaTitle": "Prøv det med noe lite",

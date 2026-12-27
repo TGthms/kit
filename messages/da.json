@@ -87,7 +87,7 @@
     "selectAll": "Vælg alle",
     "none": "Ingen",
     "reset": "Nulstil",
-    "maxWidth": "Maks. bredde",
+    "maxWidth": "Længste side (px)",
     "maxHeight": "Maks. højde",
     "width": "Bredde",
     "height": "Højde",
@@ -599,7 +599,7 @@
       "summary": "Formindsk en pdf ved at gengive hver side som JPEG i den valgte kvalitet og størrelse — fladere og mindre, uden markerbar tekst.",
       "keywords": "pdf komprimere reducere størrelse mindre",
       "run": "Formindsk",
-      "note": "Hver side bliver et JPEG-billede og bygges som et nyt PDF. Søgbar tekst, links og vektorer fjernes. Filen kan blive større. Brug det til fotoskanninger, ikke dokumenter du skal søge i.",
+      "note": "Hver side bliver et JPEG-billede og bygges som et nyt PDF. Søgbar tekst, links og vektorer fjernes. Filen kan blive større. Brug det til fotoskanninger, ikke dokumenter du skal søge i. Komprimering understøtter hele PDF-filer på op til 200 sider. Opdel længere dokumenter først.",
       "success": "Den formindskede PDF er klar til download."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Smart konvertering",
       "description": "Registrerer blandede fil- eller teksttyper og konverterer på tværs af formater (ikke et mediastudie).",
-      "summary": "Indsæt blandet indhold, og lad Kit finde ud af, hvad det er — JSON, CSV, YAML, XML, TOML eller SQL — og lav det om til et andet format.",
+      "summary": "Smart konvertering · JSON, CSV, YAML · Billeder (PNG, JPEG, WebP) · ZIP",
       "keywords": "konvertere hub smart batch json yaml csv zip billede data",
       "run": "Konvertér",
       "detect": "Registreret som",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Hvorfor henter medieværktøjet omkring {mediaMb} MB én gang?",
     "faqMediaA": "Lyd og video kører på FFmpeg, kompileret til WebAssembly. Motoren hentes én gang, service workeren cacher den, og hver fil bagefter genbruger den.",
     "faqStoredQ": "Hvad gemmer Kit mellem besøg?",
-    "faqStoredA": "Kun det, du har sagt ja til: sprog, udseende, favoritter, forudindstillinger og en kort historikoversigt — hvilket værktøj, cirka hvornår, aldrig filen. Ryd historikken når som helst i Indstillinger.",
+    "faqStoredA": "Sprog · Udseende · Favoritter · Forudindstillinger · Historik · Gemte grafer · Offlineadgang. Gendan udtryk og grafindstillinger på denne enhed. Deaktivering sletter automatiske kladder; gemte grafer bevares.",
     "faqClearQ": "Hvordan sletter jeg alt?",
-    "faqClearA": "Ryd historik i Indstillinger, eller slet dette sites data i din browser. Bagefter indeholder denne browser intet om din brug af Kit.",
+    "faqClearA": "Fjerner lokale historikresuméer, som dette websted gemmer. Slet webstedsdata for Kit i browseren for at fjerne alt.",
     "faqMobileQ": "Virker det på en telefon?",
     "faqMobileA": "Ja. Kit er en progressiv web-app — åbn den i en mobilbrowser og installér den på din hjemmeskærm for de samme værktøjer på de samme vilkår.",
     "ctaTitle": "Prøv det med noget lille",

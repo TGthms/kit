@@ -87,7 +87,7 @@
     "selectAll": "Selecionar tudo",
     "none": "Nenhum",
     "reset": "Redefinir",
-    "maxWidth": "Largura máx.",
+    "maxWidth": "Lado maior (px)",
     "maxHeight": "Altura máx.",
     "width": "Largura",
     "height": "Altura",
@@ -599,7 +599,7 @@
       "summary": "Diminua um PDF convertendo cada página em JPEG com a qualidade e o tamanho escolhidos: um arquivo mais leve e sem texto selecionável.",
       "keywords": "pdf compactar reduzir tamanho menor",
       "run": "Reduzir",
-      "note": "Cada página vira uma imagem JPEG e um PDF novo. Texto pesquisável, links e vetores somem. O arquivo pode crescer. Para digitalizações de fotos, não para contratos a pesquisar.",
+      "note": "Cada página vira uma imagem JPEG e um PDF novo. Texto pesquisável, links e vetores somem. O arquivo pode crescer. Para digitalizações de fotos, não para contratos a pesquisar. A compressão aceita PDFs completos de até 200 páginas. Divida documentos maiores primeiro.",
       "success": "O PDF reduzido está pronto para baixar."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Conversão inteligente",
       "description": "Detecta tipos mistos de arquivo ou texto e converte entre formatos (não é um estúdio de mídia).",
-      "summary": "Cole conteúdo misturado e deixe o Kit descobrir o que é — JSON, CSV, YAML, XML, TOML ou SQL — e converter para outro formato.",
+      "summary": "Conversão inteligente · JSON, CSV, YAML · Imagens (PNG, JPEG, WebP) · ZIP",
       "keywords": "converter hub inteligente lote json yaml csv zip imagem dados",
       "run": "Converter",
       "detect": "Detectado como",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Por que a ferramenta de áudio e vídeo baixa uns {mediaMb} MB uma única vez?",
     "faqMediaA": "Áudio e vídeo rodam sobre FFmpeg compilado para WebAssembly. Esse motor é baixado uma vez, o service worker o põe em cache e cada arquivo seguinte o reutiliza.",
     "faqStoredQ": "O que o Kit guarda entre as visitas?",
-    "faqStoredA": "Só o que você aceita: idioma, aparência, favoritos, predefinições e um resumo curto do histórico — qual ferramenta, mais ou menos quando, nunca o arquivo. Limpe quando quiser em Configurações.",
+    "faqStoredA": "Idioma · Aparência · Favoritos · Predefinições · Histórico · Gráficos salvos · Acesso offline. Restaura expressões e configurações de gráficos neste dispositivo. Desativar apaga os rascunhos automáticos; os gráficos salvos permanecem.",
     "faqClearQ": "Como eu apago tudo?",
-    "faqClearA": "Limpe o histórico em Configurações, ou apague os dados deste site no navegador. Depois disso, este navegador não guarda nada sobre o seu uso do Kit.",
+    "faqClearA": "Remove os resumos de histórico que este site guarda localmente. Para apagar tudo, exclua os dados do site do Kit no navegador.",
     "faqMobileQ": "Funciona no celular?",
     "faqMobileA": "Sim. O Kit é um progressive web app — abra-o num navegador de celular e instale-o na tela inicial, para ter as mesmas ferramentas nas mesmas condições.",
     "ctaTitle": "Experimente com algo pequeno",

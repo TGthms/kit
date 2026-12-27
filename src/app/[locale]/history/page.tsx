@@ -63,7 +63,7 @@ export default function HistoryPage() {
             <p className="font-medium tracking-[-0.01em]">{t("recordingTitle")}</p>
             <p className="mt-1 type-caption text-muted-foreground">{enabled ? t("recordingOn") : t("recordingOff")}</p>
           </div>
-          <Switch checked={enabled} onCheckedChange={setEnabled} aria-label={t("recordingTitle")} />
+          <Switch checked={enabled} onCheckedChange={(next) => { if (next || !useHistoryStore.getState().entries.length || confirm(t("clearConfirm"))) setEnabled(next); }} aria-label={t("recordingTitle")} />
         </CardContent>
       </Card>
 

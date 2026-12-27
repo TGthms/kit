@@ -87,7 +87,7 @@
     "selectAll": "Chọn tất cả",
     "none": "Không",
     "reset": "Đặt lại",
-    "maxWidth": "Chiều rộng tối đa",
+    "maxWidth": "Cạnh dài nhất (px)",
     "maxHeight": "Chiều cao tối đa",
     "width": "Chiều rộng",
     "height": "Chiều cao",
@@ -599,7 +599,7 @@
       "summary": "Thu nhỏ PDF bằng cách vẽ mỗi trang thành JPEG ở chất lượng và kích thước bạn chọn — tệp nhẹ hơn, không còn văn bản chọn được.",
       "keywords": "pdf nén giảm kích thước",
       "run": "Thu nhỏ",
-      "note": "Mỗi trang thành ảnh JPEG rồi ghép PDF mới. Chữ tìm được, liên kết và vector biến mất. Tệp có thể lớn hơn. Dùng cho bản scan ảnh, không phải hợp đồng cần tìm.",
+      "note": "Mỗi trang thành ảnh JPEG rồi ghép PDF mới. Chữ tìm được, liên kết và vector biến mất. Tệp có thể lớn hơn. Dùng cho bản scan ảnh, không phải hợp đồng cần tìm. Nén hỗ trợ PDF đầy đủ tối đa 200 trang. Hãy chia tài liệu dài hơn trước.",
       "success": "PDF đã thu nhỏ sẵn sàng tải xuống."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Chuyển đổi thông minh",
       "description": "Nhận loại tệp hoặc văn bản lẫn lộn và chuyển giữa các định dạng (không phải studio media).",
-      "summary": "Dán nội dung hỗn hợp và để Kit nhận ra đó là gì — JSON, CSV, YAML, XML, TOML hay SQL — rồi chuyển sang định dạng khác.",
+      "summary": "Chuyển đổi thông minh · JSON, CSV, YAML · Ảnh (PNG, JPEG, WebP) · ZIP",
       "keywords": "chuyển đổi trung tâm thông minh hàng loạt json yaml csv zip ảnh dữ liệu",
       "run": "Chuyển đổi",
       "detect": "Nhận dạng là",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "Tại sao công cụ media tải khoảng {mediaMb} MB một lần?",
     "faqMediaA": "Âm thanh và video chạy trên FFmpeg biên dịch sang WebAssembly. Engine đó tải một lần, service worker cache nó, và mọi tệp sau đó dùng lại nó.",
     "faqStoredQ": "Kit lưu gì giữa các lần truy cập?",
-    "faqStoredA": "Chỉ những gì bạn chọn bật: ngôn ngữ, giao diện, yêu thích, preset, và một tóm tắt lịch sử ngắn — công cụ nào, khoảng khi nào, chưa bao giờ là tệp. Xóa bất cứ lúc nào trong Cài đặt.",
+    "faqStoredA": "Ngôn ngữ · Giao diện · Yêu thích · Cài đặt sẵn · Lịch sử · Đồ thị đã lưu · Truy cập ngoại tuyến. Khôi phục biểu thức và cài đặt đồ thị trên thiết bị này. Tắt sẽ xóa bản nháp tự động; đồ thị đã lưu vẫn được giữ.",
     "faqClearQ": "Làm sao xóa hết mọi thứ?",
-    "faqClearA": "Xóa lịch sử trong Cài đặt, hoặc xóa dữ liệu trang này trong trình duyệt. Sau đó, trình duyệt này không giữ gì về việc bạn dùng Kit.",
+    "faqClearA": "Gỡ các tóm tắt lịch sử cục bộ mà trang này lưu. Để xóa tất cả, hãy xóa dữ liệu trang Kit trong trình duyệt.",
     "faqMobileQ": "Chạy trên điện thoại được không?",
     "faqMobileA": "Được. Kit là PWA — mở trong trình duyệt di động và cài lên màn hình chính để có cùng công cụ với cùng điều kiện.",
     "ctaTitle": "Thử với một thứ nhỏ",

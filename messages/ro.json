@@ -87,7 +87,7 @@
     "selectAll": "Selectează tot",
     "none": "Niciunul",
     "reset": "Resetează",
-    "maxWidth": "Lățime max.",
+    "maxWidth": "Latura lungă (px)",
     "maxHeight": "Înălțime max.",
     "width": "Lățime",
     "height": "Înălțime",
@@ -599,7 +599,7 @@
       "summary": "Micșorează un PDF redând fiecare pagină ca JPEG la calitatea și dimensiunea alese — un fișier mai mic, fără text selectabil.",
       "keywords": "pdf comprimă reduce dimensiune mai mic",
       "run": "Micșorează",
-      "note": "Fiecare pagină devine o imagine JPEG, apoi un PDF nou. Textul căutabil, linkurile și vectorii dispar. Fișierul poate crește. Pentru scanări foto, nu pentru contracte de căutat.",
+      "note": "Fiecare pagină devine o imagine JPEG, apoi un PDF nou. Textul căutabil, linkurile și vectorii dispar. Fișierul poate crește. Pentru scanări foto, nu pentru contracte de căutat. Comprimarea acceptă PDF-uri complete de până la 200 pagini. Împarte mai întâi documentele mai lungi.",
       "success": "PDF-ul micșorat este gata de descărcat."
     },
     "pdf-watermark": {
@@ -699,7 +699,7 @@
     "convert-hub": {
       "name": "Conversie inteligentă",
       "description": "Detectează tipuri mixte de fișiere sau text și convertește între formate (nu e un studio media).",
-      "summary": "Lipește conținut amestecat și lasă Kit să deducă ce este — JSON, CSV, YAML, XML, TOML sau SQL — apoi convertește-l în alt format.",
+      "summary": "Conversie inteligentă · JSON, CSV, YAML · Imagini (PNG, JPEG, WebP) · ZIP",
       "keywords": "conversie hub inteligent lot json yaml csv zip imagine date",
       "run": "Convertește",
       "detect": "Detectat ca",
@@ -2164,9 +2164,9 @@
     "faqMediaQ": "De ce descarcă unealta de audio și video o singură dată cam {mediaMb} MB?",
     "faqMediaA": "Audio și video rulează pe FFmpeg compilat în WebAssembly. Motorul ăsta se descarcă o dată, service workerul îl ține în cache, iar fiecare fișier de după îl refolosește.",
     "faqStoredQ": "Ce păstrează Kit între vizite?",
-    "faqStoredA": "Doar ce accepti tu: limba, aspectul, favoritele, presetările și un rezumat scurt al istoricului — care unealtă, cam când, niciodată fișierul. Șterge-l oricând din Setări.",
+    "faqStoredA": "Limbă · Aspect · Favorite · Presetări · Istoric · Grafice salvate · Acces offline. Restaurează expresiile și setările graficelor pe acest dispozitiv. Dezactivarea șterge ciornele automate; graficele salvate rămân.",
     "faqClearQ": "Cum șterg totul?",
-    "faqClearA": "Golește istoricul în Setări, sau șterge datele acestui site din browser. După aia, browserul ăsta nu mai ține nimic despre cum ai folosit Kit.",
+    "faqClearA": "Elimină rezumatele locale de istoric stocate de acest site. Pentru a șterge totul, șterge datele site-ului Kit din browser.",
     "faqMobileQ": "Merge pe telefon?",
     "faqMobileA": "Da. Kit e o progressive web app — deschide-o într-un browser de telefon și instaleaz-o pe ecranul de start, pentru aceleași unelte în aceleași condiții.",
     "ctaTitle": "Încearcă cu ceva mic",

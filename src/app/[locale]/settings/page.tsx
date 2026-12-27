@@ -134,7 +134,7 @@ export default function SettingsPage() {
               <p className="font-medium tracking-[-0.01em]">{th("recordingTitle")}</p>
               <p className="mt-1 type-caption text-muted-foreground">{historyEnabled ? th("recordingOn") : th("recordingOff")}</p>
             </div>
-            <Switch disabled={!hydrated} checked={hydrated && historyEnabled} onCheckedChange={setHistoryEnabled} aria-label={th("recordingTitle")} />
+            <Switch disabled={!hydrated} checked={hydrated && historyEnabled} onCheckedChange={(next) => { if (next || !useHistoryStore.getState().entries.length || confirm(th("clearConfirm"))) setHistoryEnabled(next); }} aria-label={th("recordingTitle")} />
           </div>
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
