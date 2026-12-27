@@ -10,7 +10,8 @@ import { Field } from "@/components/ui/field";
 import { Progress } from "@/components/ui/progress";
 import { bytesToBlob } from "@/lib/utils";
 import { VIDEO_FORMATS, videoConvertArgs } from "@/lib/media/ffmpeg-args";
-import { runSequentialBatch, stemmedName } from "@/lib/jobs/batch";
+import { useFileBatch } from "./use-file-batch";
+import { stemmedName } from "@/lib/jobs/batch";
 import { ActionBar, ToolLimits, ToolShell, useToolHistory, loadFfmpeg } from "./shared";
 
 const selectClass =
@@ -24,45 +25,29 @@ export function VideoConvert() {
   const [format, setFormat] = useState("mp4");
   const job = useToolJob([files, format]);
 
-  const run = async () => {
-    if (!files.length) return;
-    const ac = job.start();
-    try {
+  const batch = useFileBatch(
+    job,
+    files,
+    [files, format],
+    async (f, signal, report, index) => {
       const { runFFmpeg } = await loadFfmpeg();
-      const items = await runSequentialBatch(
-        files,
-        async (f, index) => {
-          const data = new Uint8Array(await f.file.arrayBuffer());
-          const ext = f.file.name.split(".").pop() || "bin";
-          const input = `input-${index}.${ext}`;
-          const output = `output-${index}.${format}`;
-          const report = (p: number) =>
-            job.report(ac, Math.round(((index + p) / files.length) * 100));
-          const args = videoConvertArgs(input, output, format);
-          const out = await runFFmpeg(input, data, output, args, report, ac.signal);
-          return {
-            blob: bytesToBlob(out, mediaMime(format)),
-            name: stemmedName(f.file.name, "-converted", format),
-          };
-        },
-        { signal: ac.signal }
-      );
-      if (!job.complete(ac, items)) return;
+      const data = new Uint8Array(await f.file.arrayBuffer());
+      const ext = f.file.name.split(".").pop() || "bin";
+      const input = `input-${index}.${ext}`;
+      const output = `output-${index}.${format}`;
+      const args = videoConvertArgs(input, output, format);
+      const out = await runFFmpeg(input, data, output, args, report, signal);
+      return {
+        blob: bytesToBlob(out, mediaMime(format)),
+        name: stemmedName(f.file.name, "-converted", format),
+      };
+    },
+    (f) => f.file.name,
+    () => {
       toast.success(t("success"));
       log(`${format} n=${files.length}`, "success");
-    } catch (e) {
-      if (!job.fail(ac, e)) return;
-      if (e instanceof DOMException && e.name === "AbortError") {
-        toast.error(tc("cancel"));
-      } else {
-        toast.error(e instanceof Error ? e.message : tc("error"));
-        log("failed", "failed");
-      }
-    } finally {
-      job.stop(ac);
-    }
-  };
-
+    },
+  );
   return (
     <ToolShell toolId="video-convert">
       <ToolLimits>
@@ -79,8 +64,9 @@ export function VideoConvert() {
       </Field>
       <FileDropzone accept="video/*" files={files} onChange={setFiles} />
       {job.loading && <Progress value={job.progress} />}
+      {batch.feedback}
       <ActionBar
-        onRun={run}
+        onRun={batch.run}
         loading={job.loading}
         label={t("run")}
         disabled={!files.length}

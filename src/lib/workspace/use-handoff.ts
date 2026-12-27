@@ -1,9 +1,9 @@
 "use client";
 import { useEffect } from "react";
 import type { FileItem } from "@/components/shared/file-dropzone";
-import { takeHandoff, type ImageTarget } from "./handoff";
+import { takeHandoff, type FileTarget } from "./handoff";
 export function useHandoff(
-  target: ImageTarget,
+  target: FileTarget,
   onReceive: (files: FileItem[]) => void,
 ) {
   useEffect(() => {

@@ -1,4 +1,5 @@
 "use client";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { mediaMime } from "@/lib/media/ffmpeg-args";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
@@ -30,6 +31,7 @@ export function AudioTrim() {
   };
   const job = useToolJob([files, start, end]);
 
+  useHandoff("audio-trim", setFiles);
   const run = async () => {
     const range = clampMediaTimes(start, end, duration);
     if (!files[0] || range.end <= range.start) {

@@ -1,4 +1,5 @@
 "use client";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 import { useState } from "react";
@@ -19,6 +20,7 @@ export function PdfSign() {
   const job = useToolJob([files, text]);
   const loading = job.loading;
 
+  useHandoff("pdf-sign", setFiles);
   const run = async () => {
     if (!files[0] || !text.trim()) return;
     const ac = job.start();

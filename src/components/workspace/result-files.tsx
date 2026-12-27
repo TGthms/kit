@@ -1,4 +1,5 @@
 "use client";
+import { ImageComparison } from "@/components/shared/image-comparison";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -6,9 +7,10 @@ import dynamic from "next/dynamic";
 const UseIn = dynamic(() => import("./use-in").then((module) => module.UseIn));
 import { downloadBlob, archiveBlob, formatBytes } from "@/lib/utils";
 import { useTaskScope } from "@/lib/react/task-scope";
-import { HANDOFF_BYTES } from "@/lib/workspace/handoff";
+import { destinations } from "@/lib/workspace/handoff";
 export type ResultFile = { blob: Blob; name: string; originalBytes?: number; requestedMime?: string };
-const imageFormat = (mime: string) => ({ "image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WebP" }[mime] ?? mime);
+const imageFormat = (mime: string) =>
+  ({ "image/jpeg": "JPEG", "image/png": "PNG", "image/webp": "WebP" })[mime] ?? mime;
 const identities = new WeakMap<Blob, number>();
 let identity = 0;
 export function ResultFiles({ files }: { files: ResultFile[] }) {
@@ -25,6 +27,7 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
   const tw = useTranslations("workspace");
   const operation = useTaskScope();
   const [canShare, setCanShare] = useState(false);
+  const [preview, setPreview] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<"offline" | "failed" | null>(null);
   useEffect(() => {
@@ -34,10 +37,7 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
       setCanShare(
         !!navigator.share &&
           !!navigator.canShare?.({
-            files: files.map(
-              (item) =>
-                new File([item.blob], item.name, { type: item.blob.type }),
-            ),
+            files: files.map((item) => new File([item.blob], item.name, { type: item.blob.type })),
           }),
       );
     } catch {
@@ -45,11 +45,7 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
     }
   }, [files]);
   if (!files.length) return null;
-  const total = files.reduce((sum, item) => sum + item.blob.size, 0);
-  const transferable =
-    files.length <= 100 &&
-    total <= HANDOFF_BYTES &&
-    files.every((item) => item.blob.type.startsWith("image/"));
+  const transferable = destinations(files.map((item) => item.blob)).length > 0;
   const download = async () => {
     if (busy) return;
     const current = operation.begin();
@@ -79,28 +75,51 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
         {files.map((item, index) => (
           <li key={index} className="min-w-0 text-sm">
             <p className="break-words font-medium">{item.name}</p>
+            {files.length > 1 && item.blob.type.startsWith("image/") && (
+              <button
+                type="button"
+                className="me-3 min-h-10 text-primary"
+                aria-expanded={preview === index}
+                aria-label={t("preview") + " " + item.name}
+                onClick={() => setPreview(preview === index ? null : index)}
+              >
+                {t("preview")}
+              </button>
+            )}
+            {files.length > 1 && (
+              <button
+                type="button"
+                className="float-end min-h-9 px-2 text-primary"
+                onClick={() => downloadBlob(item.blob, item.name)}
+                aria-label={t("download") + " " + item.name}
+              >
+                {t("download")}
+              </button>
+            )}
+            {item.originalBytes !== undefined && item.blob.size > item.originalBytes && (
+              <span className="text-amber-800 dark:text-amber-200">
+                {t("warning")} · {t("output")} &gt; {t("input")}
+              </span>
+            )}
             <p className="text-xs tabular-nums text-muted-foreground" dir="ltr">
-              {item.originalBytes !== undefined
-                ? `${formatBytes(item.originalBytes)} → `
-                : ""}
+              {item.originalBytes !== undefined ? `${formatBytes(item.originalBytes)} → ` : ""}
               {formatBytes(item.blob.size)}
-              {item.originalBytes
-                ? ` (${Math.round((item.blob.size / item.originalBytes - 1) * 100)}%)`
-                : ""}
+              {item.originalBytes ? ` (${Math.round((item.blob.size / item.originalBytes - 1) * 100)}%)` : ""}
             </p>
-            {item.requestedMime && item.blob.type !== item.requestedMime && <p className="mt-1 text-xs text-amber-800 dark:text-amber-200">
-              {tw("formatFallback", { requested: imageFormat(item.requestedMime), actual: imageFormat(item.blob.type) })}
-            </p>}
+            {preview === index && <ImageComparison original={item.blob} label={t("output")} />}
+            {item.requestedMime && item.blob.type !== item.requestedMime && (
+              <p className="mt-1 text-xs text-amber-800 dark:text-amber-200">
+                {tw("formatFallback", {
+                  requested: imageFormat(item.requestedMime),
+                  actual: imageFormat(item.blob.type),
+                })}
+              </p>
+            )}
           </li>
         ))}
       </ul>
       <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          size="sm"
-          onClick={() => void download()}
-          disabled={busy}
-        >
+        <Button type="button" size="sm" onClick={() => void download()} disabled={busy}>
           {busy ? t("processing") : t("download")}
         </Button>
         {canShare && (
@@ -126,13 +145,7 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
                     ),
                   })
                   .catch((reason) => {
-                    if (
-                      current() &&
-                      !(
-                        reason instanceof DOMException &&
-                        reason.name === "AbortError"
-                      )
-                    )
+                    if (current() && !(reason instanceof DOMException && reason.name === "AbortError"))
                       setError("failed");
                   })
                   .finally(() => {
@@ -151,17 +164,11 @@ function FileResultPanel({ files }: { files: ResultFile[] }) {
         )}
       </div>
       {transferable && (
-        <UseIn
-          files={files}
-          disabled={busy}
-          onError={(reason) => setError(reason ?? "failed")}
-        />
+        <UseIn files={files} disabled={busy} onError={(reason) => setError(reason ?? "failed")} />
       )}
       {error && (
         <p role="alert" className="text-xs text-destructive">
-          {error === "offline"
-            ? tw("offlineDestination")
-            : `${t("error")} · ${t("retry")}`}
+          {error === "offline" ? tw("offlineDestination") : `${t("error")} · ${t("retry")}`}
         </p>
       )}
     </section>

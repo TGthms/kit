@@ -101,7 +101,7 @@ export function ActionBar({
     };
   }, [onRun, loading, disabled]);
   return (
-    <div className="flex flex-wrap items-center gap-3" aria-busy={loading || undefined}>
+    <div className="sticky bottom-[calc(var(--floating-tabbar-clearance,0px)+0.5rem)] z-10 flex w-fit max-w-full flex-wrap items-center gap-3 rounded-2xl bg-background/95 p-1 shadow-sm md:bottom-3" aria-busy={loading || undefined}>
       <Button
         onClick={onRun}
         disabled={loading || disabled}

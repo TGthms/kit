@@ -1,4 +1,5 @@
 "use client";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 import { useTaskScope } from "@/lib/react/task-scope";
@@ -36,6 +37,7 @@ export function ImageMetadata() {
     }
   };
 
+  useHandoff("image-metadata", onFiles);
   const run = async () => {
     if (!files.length) return;
     const ac = job.start();

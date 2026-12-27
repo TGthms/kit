@@ -1,4 +1,7 @@
 "use client";
+import { useFileBatch } from "./use-file-batch";
+import { throwIfAborted } from "@/lib/jobs/abort";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 import { useState } from "react";
@@ -24,48 +27,68 @@ export function ImageResize() {
   const job = useToolJob([files, width, height, lock]);
   const loading = job.loading;
 
-  const run = async () => {
-    if (!files.length) return;
-    const ac = job.start();
-    try {
-      const items = [];
-      for (const f of files) {
-        if (ac.signal.aborted) return;
-        const blob = await resizeImage(f.file, { width, height, lockAspect: lock });
-        items.push({
-          blob,
-          name: f.file.name.replace(/\.\w+$/, "") + `-resized.${extensionForMime(blob.type, "png")}`,
-        });
-      }
-      if (!job.complete(ac, items)) return;
+  useHandoff("image-resize", setFiles);
+  const batch = useFileBatch(
+    job,
+    files,
+    [files, width, height, lock],
+    async (f, signal) => {
+      throwIfAborted(signal);
+      const blob = await resizeImage(f.file, { width, height, lockAspect: lock });
+      return {
+        blob,
+        name: f.file.name.replace(/\.\w+$/, "") + `-resized.${extensionForMime(blob.type, "png")}`,
+      };
+    },
+    (f) => f.file.name,
+    () => {
       toast.success(t("success", { count: files.length }));
       log(`${width}x${height}`, "success");
-    } catch (e) {
-      if (!job.fail(ac, e)) return;
-      toast.error(e instanceof Error ? e.message : tc("error"));
-      log("failed", "failed");
-    } finally {
-      job.stop(ac);
-    }
-  };
-
+    },
+  );
+  const run = batch.run;
   return (
-    <ToolShell toolId="image-resize" result={<FileJobResult job={job} original={files[0]?.file} />}>
+    <ToolShell
+      toolId="image-resize"
+      result={
+        <FileJobResult
+          job={job}
+          original={files[batch.rows.findIndex((row) => row && "result" in row)]?.file ?? files[0]?.file}
+        />
+      }
+    >
       <FileDropzone accept="image/*" files={files} onChange={setFiles} />
       <div className="grid grid-cols-2 gap-4">
         <Field className="space-y-2" label={tc("width")}>
-          <Input type="number" min={0} value={width} onChange={(e) => setWidth(Number(e.target.value) || 0)} />
+          <Input
+            type="number"
+            min={0}
+            value={width}
+            onChange={(e) => setWidth(Number(e.target.value) || 0)}
+          />
         </Field>
         <Field className="space-y-2" label={tc("height")}>
-          <Input type="number" min={0} value={height} onChange={(e) => setHeight(Number(e.target.value) || 0)} />
+          <Input
+            type="number"
+            min={0}
+            value={height}
+            onChange={(e) => setHeight(Number(e.target.value) || 0)}
+          />
         </Field>
         <div className="col-span-2 flex items-center gap-2">
           <Switch checked={lock} onCheckedChange={setLock} id="lock" />
           <Label htmlFor="lock">{t("lockAspect")}</Label>
         </div>
       </div>
-      <ActionBar onCancel={job.cancel} onRun={run} loading={loading} label={t("run")} disabled={!files.length} />
-
+      {batch.feedback}
+      <ActionBar
+        status={Math.round(job.progress) + "%"}
+        onCancel={job.cancel}
+        onRun={run}
+        loading={loading}
+        label={t("run")}
+        disabled={!files.length}
+      />
     </ToolShell>
   );
 }

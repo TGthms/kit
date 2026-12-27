@@ -36,3 +36,16 @@ describe("image workflow ownership", () => {
     expect(screen.getByRole("button", { name: "Convert" })).toBeDisabled();
   });
 });
+
+it("keeps successful images and retries only the failed item", async () => {
+  convert.mockResolvedValueOnce(new Blob(["ok"], {type:"image/webp"})).mockRejectedValueOnce(new Error("Bad image")).mockResolvedValueOnce(new Blob(["retry"],{type:"image/webp"}));
+  const view=setup();
+  const input=view.container.querySelector('input[type="file"]')!;
+  fireEvent.change(input,{target:{files:[new File(["pixels"],"other.png",{type:"image/png"})]}});
+  fireEvent.click(screen.getByRole("button",{name:"Convert"}));
+  expect(await screen.findByText("photo.webp")).toBeVisible();
+  fireEvent.click(screen.getByRole("button",{name:"Try again"}));
+  expect(await screen.findByText("other.webp")).toBeVisible();
+  expect(screen.getByText("photo.webp")).toBeVisible();
+  expect(convert).toHaveBeenCalledTimes(3);
+});

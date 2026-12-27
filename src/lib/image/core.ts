@@ -67,6 +67,8 @@ export async function compressImage(
   file: Blob,
   opts: { quality: number; maxWidth: number; maxHeight: number; mime?: ImageMime }
 ): Promise<Blob> {
+  if (![opts.maxWidth, opts.maxHeight].every(n => Number.isSafeInteger(n) && n > 0))
+    throw new RangeError("Expected positive image dimensions.");
   const bmp = await loadImageBitmap(file);
   let { width, height } = bmp;
   const scale = Math.min(1, opts.maxWidth / width, opts.maxHeight / height);

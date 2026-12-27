@@ -46,14 +46,14 @@ export function messagesForTool(messages: AbstractIntlMessages, toolId: string):
   const catalog = messages.tools as AbstractIntlMessages;
   const selected: AbstractIntlMessages = { [toolId]: catalog[toolId] };
   const category = tools.find(tool => tool.id === toolId)?.category;
-  if (category === "image" || toolId === "convert-hub") {
-    for (const target of ["image-compress", "image-convert", "images-to-pdf"]) {
+  if (category && (["image","audio","video","pdf"].includes(category) || toolId === "convert-hub")) {
+    for (const target of ["image-compress","image-resize","image-metadata","image-convert","images-to-pdf","pdf-compress","pdf-organize","pdf-sign","audio-trim","audio-convert","video-extract-audio"]) {
       if (target !== toolId) selected[target] = { name: (catalog[target] as AbstractIntlMessages).name };
     }
   }
   if (toolId.endsWith("-converter")) selected["everyday-converter"] = catalog["everyday-converter"];
   return Object.fromEntries([
-    ...["common", "categories", "history", "workspace", "math", "toolPage"].map(key => [key, messages[key]]),
+    ...["common", "categories", "history", "workspace", ...(category === "math" ? ["math"] : []), "toolPage"].map(key => [key, messages[key]]),
     ["tools", selected],
   ].filter(([, value]) => value !== undefined)) as AbstractIntlMessages;
 }
@@ -64,6 +64,6 @@ export function messagesForChrome(messages: AbstractIntlMessages): AbstractIntlM
   const slim = slimMessagesForShell(messages);
   const keep = ["brand", "common", "nav", "categories", "tools", "footer", "shortcuts", "favorites", "history"];
   const settings = messages.settings as AbstractIntlMessages;
-  const settingsKeys = ["title", "offlinePreparing", "offlineApplying", "offlineUnavailable", "reviewUpdate", "updateAvailable", "viewHow", "viewPrivacy", "viewTerms"];
-  return { ...Object.fromEntries(keep.map(key => [key, slim[key]])), home: { categories: (messages.home as AbstractIntlMessages).categories }, settings: Object.fromEntries(settingsKeys.map(key => [key, settings[key]])) };
+  const settingsKeys = ["title","offlineNotSaved","offlineRatesNote", "offlinePreparing", "offlineApplying", "offlineUnavailable", "reviewUpdate", "updateAvailable", "viewHow", "viewPrivacy", "viewTerms"];
+  return { ...Object.fromEntries(keep.map(key => [key, slim[key]])), home: { moreTools:(messages.home as AbstractIntlMessages).moreTools, categories: (messages.home as AbstractIntlMessages).categories }, settings: Object.fromEntries(settingsKeys.map(key => [key, settings[key]])) };
 }

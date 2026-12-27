@@ -1,4 +1,5 @@
 "use client";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 import { useEffect, useRef, useState } from "react";
@@ -98,6 +99,7 @@ export function PdfOrganize() {
     }
   };
 
+  useHandoff("pdf-organize", onFiles);
   const run = async () => {
     if (!files[0] || reading || loading || !pageCount) return;
     const current = source.capture();

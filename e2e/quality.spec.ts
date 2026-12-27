@@ -26,6 +26,12 @@ test("PDF compression retains page dimensions and refuses partial documents", as
   await chooseFile(page, "long.pdf", "application/pdf", Buffer.from(await input.save()));
   await page.getByRole("button", { name: "Shrink", exact: true }).click();
   await expect(page.locator('main [role="alert"]')).toContainText("complete PDFs up to 200 pages");
+  // The drop zone appends the second file. Keep the first complete PDF.
+  await expect(result).toContainText("small-compressed.pdf");
+  await expect(result).not.toContainText("long-compressed.pdf");
+  await page.getByRole("button",{name:"Remove",exact:true}).first().click();
+  await page.getByRole("button",{name:"Shrink",exact:true}).click();
+  await expect(page.locator('main [role="alert"]')).toContainText("complete PDFs up to 200 pages");
   await expect(result).toHaveCount(0);
 });
 

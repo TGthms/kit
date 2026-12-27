@@ -1,4 +1,5 @@
 "use client";
+import { useFileBatch } from "./use-file-batch";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 
@@ -30,52 +31,56 @@ export function ConvertHub() {
   const loading = job.loading;
 
   const detected = useMemo(() => detectConversionInput(files[0]?.file, text), [files, text]);
-  const outputs = conversionOutputs(detected, files.length > 0);
+  const outputs = conversionOutputs(detected, files.length > 0).filter((format) =>
+    files.every(({ file }) => conversionOutputs(detectConversionInput(file, ""), true).includes(format)),
+  );
   const output = outputs.includes(chosenOutput) ? chosenOutput : outputs[0];
 
-  const run = async () => {
-    const ac = job.start();
-    try {
-      if (!output || !conversionOutputs(detected, files.length > 0).includes(output)) throw new Error(tc("unsupported"));
-      // Archives keep binary files binary and do not read the first one as text.
-      if (output === "zip") {
-        if (!job.complete(ac, [{ blob: await archiveBlob(files.map(({ file }) => ({ name: file.name, blob: file }))), name: "archive.zip" }])) return;
-        toast.success(t("success"));
-        log("zip", "success");
-        return;
-      }
-      let inputText = text;
-      if (files[0] && !files[0].file.type.startsWith("image/")) {
-        if (files[0].file.size > MAX_TEXT_LENGTH) throw new RangeError("Use a document of 1 MB or less for text conversion.");
-        inputText = await files[0].file.text();
-      }
-      assertTextBudget(inputText);
-      if (ac.signal.aborted) return;
-      if (["json", "yaml", "csv"].includes(output) && detected !== "image") {
-        const converted = await convertDocument(inputText, detected, output, spreadsheetSafe, ac.signal);
-        if (!job.complete(ac, [{ blob: new Blob([converted], { type: output === "json" ? "application/json" : output === "csv" ? "text/csv" : "text/yaml" }), name: `converted.${output}` }])) return;
-      } else if (detected === "image" && files[0] && ["png", "jpeg", "webp"].includes(output)) {
+  const inputs = output === "zip" ? [undefined] : files.length ? files.map((item) => item.file) : [undefined];
+  const batch = useFileBatch(
+    job,
+    inputs,
+    [files, text, chosenOutput, spreadsheetSafe],
+    async (file, signal) => {
+      if (!output) throw new Error(tc("unsupported"));
+      if (output === "zip")
+        return {
+          blob: await archiveBlob(files.map(({ file }) => ({ name: file.name, blob: file }))),
+          name: "archive.zip",
+        };
+      const kind = detectConversionInput(file, text);
+      const stem = file && inputs.length > 1 ? file.name.replace(/\.\w+$/, "") : "converted";
+      if (kind === "image" && file) {
         const mime = output === "png" ? "image/png" : output === "webp" ? "image/webp" : "image/jpeg";
-        const blob = await convertImage(files[0].file, mime as ImageMime);
-        if (!job.complete(ac, [{ blob: blob, name: `converted.${extensionForMime(blob.type)}` }])) return;
+        const blob = await convertImage(file, mime as ImageMime);
+        return { blob, name: stem + "." + extensionForMime(blob.type), requestedMime: mime };
       } else {
-        throw new Error("Unsupported conversion pair");
+        if (file && file.size > MAX_TEXT_LENGTH)
+          throw new RangeError("Use a document of 1 MB or less for text conversion.");
+        const input = file ? await file.text() : text;
+        assertTextBudget(input);
+        signal.throwIfAborted();
+        const converted = await convertDocument(input, kind, output, spreadsheetSafe, signal);
+        const type = output === "json" ? "application/json" : output === "csv" ? "text/csv" : "text/yaml";
+        return { blob: new Blob([converted], { type }), name: stem + "." + output };
       }
+    },
+    (file) => file?.name ?? tc("input"),
+    () => {
       toast.success(t("success"));
-      log(`${detected}→${output}`, "success");
-    } catch (e) {
-      if (!job.fail(ac, e)) return;
-      toast.error(e instanceof Error ? e.message : tc("error"));
-      log("failed", "failed");
-    } finally {
-      job.stop(ac);
-    }
-  };
-
+      log(output === "zip" ? "zip" : detected + "→" + output, "success");
+    },
+  );
   return (
     <ToolShell toolId="convert-hub">
       <FileDropzone files={files} onChange={setFiles} />
-      <Textarea aria-label={tc("input")} value={text} disabled={!hydrated} onChange={(e) => setText(e.target.value)} placeholder="JSON / YAML / CSV…" />
+      <Textarea
+        aria-label={tc("input")}
+        value={text}
+        disabled={!hydrated || files.length > 0}
+        onChange={(e) => setText(e.target.value)}
+        placeholder="JSON / YAML / CSV…"
+      />
       <p className="text-sm text-muted-foreground">
         {t("detect")}: <strong>{detected}</strong>
       </p>
@@ -86,13 +91,29 @@ export function ConvertHub() {
           value={output}
           onChange={(e) => setOutput(e.target.value as ConversionOutput)}
         >
-          {outputs.map((format) => <option key={format} value={format}>{format.toUpperCase()}</option>)}
+          {outputs.map((format) => (
+            <option key={format} value={format}>
+              {format.toUpperCase()}
+            </option>
+          ))}
         </select>
       </Field>
-      {output === "csv" && <label className="flex items-center gap-3 text-sm"><Switch checked={spreadsheetSafe} onCheckedChange={setSpreadsheetSafe} />{tc("spreadsheetSafe")}</label>}
-      <ActionBar onCancel={job.cancel} onRun={run} loading={loading} label={t("run")} disabled={!hydrated || (!files.length && !text.trim())} />
+      {output === "csv" && (
+        <label className="flex items-center gap-3 text-sm">
+          <Switch checked={spreadsheetSafe} onCheckedChange={setSpreadsheetSafe} />
+          {tc("spreadsheetSafe")}
+        </label>
+      )}
+      {batch.feedback}
+      <ActionBar
+        status={Math.round(job.progress) + "%"}
+        onCancel={job.cancel}
+        onRun={batch.run}
+        loading={loading}
+        label={t("run")}
+        disabled={!hydrated || (!files.length && !text.trim())}
+      />
       <FileJobResult job={job} />
     </ToolShell>
   );
 }
-

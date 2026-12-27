@@ -1,4 +1,5 @@
 "use client";
+import { useHandoff } from "@/lib/workspace/use-handoff";
 import { useToolJob } from "./use-tool-job";
 import { FileJobResult } from "./file-job-result";
 import { useState } from "react";
@@ -17,6 +18,7 @@ export function VideoExtractAudio() {
   const [files, setFiles] = useState<FileItem[]>([]);
   const job = useToolJob([files]);
 
+  useHandoff("video-extract-audio", setFiles);
   const run = async () => {
     if (!files[0]) return;
     const ac = job.start();

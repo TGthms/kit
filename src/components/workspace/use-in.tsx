@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "@/lib/i18n/navigation";
 import { toolHref } from "@/lib/navigation/routes";
-import { IMAGE_TARGETS, stageHandoff } from "@/lib/workspace/handoff";
+import { destinations, stageHandoff } from "@/lib/workspace/handoff";
 import type { ResultFile } from "./result-files";
 export function UseIn({
   files,
@@ -29,7 +29,7 @@ export function UseIn({
     <div className="space-y-2 border-t border-primary/15 pt-3">
       <p className="text-xs text-muted-foreground">{tw("useIn")}</p>
       <div className="flex flex-wrap gap-2">
-        {IMAGE_TARGETS.filter(
+        {destinations(files.map(item => item.blob)).filter(
           (target) => !pathname.includes(`/tools/${target}`),
         ).map((target) => (
           <Button
