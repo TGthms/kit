@@ -3,6 +3,7 @@
 import { useId, type ReactNode } from "react";
 import { AlertDialog } from "@heroui/react/alert-dialog";
 import { I18nProvider } from "react-aria-components/I18nProvider";
+import { LiquidSurface } from "./liquid-surface";
 import { HeroButton } from "./hero-button";
 
 type ConfirmDialogProps = {
@@ -29,6 +30,7 @@ export function ConfirmDialog({ locale, trigger, title, description, cancelLabel
               instead of aria-modal to avoid Safari focus bug 211934. */}
           <AlertDialog.Dialog aria-describedby={descriptionId}>
             {({ close }) => <>
+              <LiquidSurface />
               <AlertDialog.Header><AlertDialog.Heading>{title}</AlertDialog.Heading></AlertDialog.Header>
               <AlertDialog.Body><p id={descriptionId}>{description}</p></AlertDialog.Body>
               <AlertDialog.Footer>

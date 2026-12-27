@@ -15,7 +15,13 @@ vi.mock("@/lib/i18n/navigation", () => ({
     return createElement("a", { href, ...props }, children);
   },
 }));
-beforeEach(() => { vi.stubGlobal("matchMedia", () => ({ matches: false })); });
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+  }));
+});
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 function search() {
   render(createElement(NextIntlClientProvider, { locale: "en", messages: en } as never,

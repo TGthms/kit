@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { NextIntlClientProvider } from "next-intl";
 import { ConfirmDialog } from "./confirm-dialog";
 import { HeroButton } from "./hero-button";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -12,7 +13,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 function setup() {
   const confirm = vi.fn();
-  render(<ConfirmDialog
+  render(<NextIntlClientProvider locale="en" messages={{}}><ConfirmDialog
     locale="en"
     trigger={<HeroButton variant="danger">Clear history</HeroButton>}
     title="Clear history"
@@ -20,7 +21,7 @@ function setup() {
     cancelLabel="Cancel"
     confirmLabel="Clear history"
     onConfirm={confirm}
-  />);
+  /></NextIntlClientProvider>);
   const trigger = screen.getByRole("button", { name: "Clear history" });
   trigger.focus();
   fireEvent.click(trigger);

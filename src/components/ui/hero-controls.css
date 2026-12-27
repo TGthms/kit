@@ -100,3 +100,12 @@
 @media (prefers-reduced-motion: reduce) {
   .kit-hero, .kit-hero * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+.kit-hero :is(.modal__dialog,.alert-dialog__dialog):has(> .kit-liquid-underlay) {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.kit-hero :is(.modal__dialog,.alert-dialog__dialog) > .kit-liquid-underlay {
+  background-color: color-mix(in srgb, var(--card) 95%, var(--lg-glass));
+}

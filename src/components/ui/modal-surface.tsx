@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { useLocale } from "next-intl";
 import { Modal } from "@heroui/react/modal";
 import { I18nProvider } from "react-aria-components/I18nProvider";
+import {LiquidSurface} from "./liquid-surface";
 import { HeroButton } from "./hero-button";
 import { hideMathKeyboard } from "@/lib/math/keyboard";
 import "./hero-controls.css";
@@ -36,6 +37,7 @@ export function ModalSurface({
       >
         <Modal.Container placement="center" size="lg" scroll="inside">
           <Modal.Dialog data-kit-modal>
+            <LiquidSurface />
             <Modal.Header className="flex items-center justify-between gap-3">
               <Modal.Heading>{title}</Modal.Heading>
               <HeroButton

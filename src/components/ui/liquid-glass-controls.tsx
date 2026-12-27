@@ -1,9 +1,14 @@
 "use client";
 
-import { SegmentedControl as GlassSegmented, Slider as GlassSlider, Switch as GlassSwitch, type SegmentedControlProps, type SwitchProps } from "@onlymoein/liquidglass";
+import { Glass, SegmentedControl as GlassSegmented, Slider as GlassSlider, Switch as GlassSwitch, type SegmentedControlProps, type SwitchProps } from "@onlymoein/liquidglass";
 import { useGlassMaterial } from "@/lib/theme/liquid-glass";
 import { cn } from "@/lib/utils";
 import type { SliderProps } from "./slider";
+
+export function LiquidUnderlay() {
+  const material = useGlassMaterial();
+  return <Glass {...material} aria-hidden className="kit-liquid-control kit-liquid-underlay" />;
+}
 
 export function LiquidSegmented({ className, items, onValueChange, ...props }: SegmentedControlProps) {
   const material = useGlassMaterial();

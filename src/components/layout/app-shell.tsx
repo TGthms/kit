@@ -13,7 +13,10 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { RouteProgress } from "./route-progress";
 import { ScrollRestoration } from "./scroll-restoration";
 import { OfflineIndicator } from "./offline-indicator";
+import {useOfflineAvailability} from "./tool-availability";
+import {TimerLink} from "./timer-link";
 import { ToolSearch } from "./tool-search";
+import { LiquidSurface } from "@/components/ui/liquid-surface";
 
 function ScrollRestorationBound({ pathname }: { pathname: string }) {
   const searchParams = useSearchParams();
@@ -28,6 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const tb = useTranslations("brand");
   const tc = useTranslations("common");
   const pathname = usePathname();
+  useOfflineAvailability();
 
   useEffect(() => {
     startRecentSession(pathname);
@@ -68,7 +72,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
             <OfflineIndicator />
           </div>
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="kit-header-controls relative flex shrink-0 items-center gap-1 rounded-full">
+            <LiquidSurface desktopOnly />
             {/* Language lives in header + Settings — not a second mobile nav */}
             <ToolSearch mobile />
             <LocaleSwitcher />
@@ -78,6 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <RouteProgress />
       </header>
 
+      <TimerLink pathname={pathname}/>
       <aside className="kit-sidebar fixed bottom-0 start-0 top-[calc(3.5rem+env(safe-area-inset-top))] z-30 hidden w-60 flex-col border-e border-border/60 px-3 py-5 md:flex">
         <ToolSearch />
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain"><SideNav pathname={pathname} /></div>

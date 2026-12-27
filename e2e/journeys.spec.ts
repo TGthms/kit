@@ -160,3 +160,77 @@ test("settings export is valid and diagnostic review excludes user input", async
   expect(value).not.toHaveProperty("url");
   expect(value).not.toHaveProperty("inputs");
 });
+
+test("instant unit result opens with the requested pair and remembers edits to the second field", async ({page})=>{
+  await route(page,"");
+  await page.locator("#kit-search:visible").fill("5 ft to cm");
+  await expect(page.getByRole("button",{name:/152.4 cm/})).toBeVisible();
+  await page.locator('main a[href*="length-converter"]').click();
+  const right=page.locator("#unit-to-value");
+  await expect(right).toHaveValue("152.4");
+  await right.fill("304.8");
+  await expect(page).toHaveURL(/side=to/);
+  await page.reload();
+  await expect(right).toHaveValue("304.8");
+  await expect(page.locator("#unit-from-value")).toHaveValue("10");
+});
+
+test("Smart Convert returns each input and keeps the valid file after a failure", async ({page})=>{
+  await route(page,"tools/convert-hub/");
+  const input=page.locator('input[type=file]');
+  await expect(input).toBeEnabled();
+  await input.setInputFiles(["one","two","bad"].map(name=>({
+    name:name+".json",mimeType:"application/json",buffer:Buffer.from(name==="bad"?"{":JSON.stringify({name}))
+  })));
+  await page.getByRole("button",{name:"Convert",exact:true}).click();
+  const results=page.getByRole("region",{name:"Result",exact:true});
+  await expect(results).toContainText("one.yaml");
+  await expect(results).toContainText("two.yaml");
+  await expect(page.locator("main [role=alert]")).toContainText("bad.json");
+});
+
+test("start tiles can be customized and reset, and a running stopwatch survives navigation", async ({page})=>{
+  await route(page,"");
+  const options=page.locator("main").getByRole("button",{name:"Options",exact:true});
+  await options.click();
+  const first=page.locator("main").getByRole("combobox",{name:"Start here 1",exact:true});
+  await first.selectOption("image-compress");
+  await page.reload();
+  await expect(page.locator('.kit-featured-grid a').first()).toHaveAttribute("href",/image-compress/);
+  await options.click();
+  await page.locator("main").getByRole("button",{name:"Reset",exact:true}).click();
+  await expect(first).toHaveValue("unicode-styles");
+  await route(page,"tools/stopwatch-timer/");
+  const tool=page.locator('[data-tool="stopwatch-timer"]');
+  await tool.getByRole("button",{name:"Start",exact:true}).click();
+  await expect(tool.getByRole("button",{name:"Pause",exact:true})).toBeVisible();
+  await page.locator("header a").first().click();
+  const clock=page.locator('a.fixed[href*="stopwatch-timer"]');
+  await expect(clock).toBeVisible();
+  await clock.click();
+  await expect(tool.getByRole("button",{name:"Pause",exact:true})).toBeVisible();
+});
+
+test("image compression rejects invalid dimensions and meets an explicit size limit", async ({ page }) => {
+  await route(page, "tools/image-compress/");
+  const input = page.locator('input[type="file"]');
+  await expect(input).toBeEnabled();
+  await input.setInputFiles({
+    name: "kit.png",
+    mimeType: "image/png",
+    buffer: readFileSync("public/icons/icon-192.png"),
+  });
+  const run = page.getByRole("button", { name: "Compress", exact: true });
+  const edge = page.getByLabel("Maximum edge (px)");
+  await edge.fill("-1");
+  await expect(run).toBeDisabled();
+  await edge.fill("192");
+  await page.getByLabel("Output ≤ KiB").fill("5");
+  await run.click();
+  const result = page.getByRole("region", { name: "Result", exact: true });
+  await expect(result).toBeVisible();
+  const downloading = page.waitForEvent("download");
+  await result.getByRole("button", { name: "Download", exact: true }).click();
+  const path = await (await downloading).path();
+  expect(readFileSync(path!).length).toBeLessThanOrEqual(5 * 1024);
+});

@@ -7,6 +7,7 @@ import { resolveToolId, type ToolId } from "@/lib/tools/registry";
 interface FavoritesState {
   /** May include legacy ids; UI resolves via resolveToolId. */
   ids: Array<ToolId | string>;
+  move:(id:string,index:number)=>void;
   toggle: (id: ToolId) => void;
   isFavorite: (id: ToolId) => boolean;
 }
@@ -38,6 +39,12 @@ export const useFavoritesStore = create<FavoritesState>()(
   persist(
     (set, get) => ({
       ids: [],
+      move:(id,index)=>set(state=>{
+        const ids=state.ids.filter(item=>item!==id);
+        if(ids.length===state.ids.length)return state;
+        ids.splice(index,0,id);
+        return {ids};
+      }),
       toggle: (id) =>
         set((s) => ({
           ids: s.ids.includes(id) ? s.ids.filter((x) => x !== id) : sanitizeFavoriteIds([...s.ids, id]),

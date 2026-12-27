@@ -372,6 +372,47 @@ canvas {
   --lg-transparency: var(--kit-glass-transparency);
 }
 
+/* Keep the glass behind Kit's original controls and out of their hit areas. */
+.kit-liquid-underlay.lg-glass {
+  --lg-shine: 0.7;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background-color: color-mix(in srgb, var(--kit-liquid-face, transparent) 78%, var(--lg-glass));
+}
+
+:is(.kit-header-controls, .kit-sidebar-selection, .kit-search-results, .kit-graph-controls):has(> .kit-liquid-underlay) {
+  isolation: isolate;
+  background-color: transparent;
+}
+
+.kit-header-controls > .kit-liquid-underlay {
+  --kit-liquid-face: color-mix(in srgb, var(--card) 66%, transparent);
+  inset: -2px -4px;
+}
+
+.kit-header-controls:has(> .kit-liquid-underlay) > select {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+.kit-sidebar-selection > .kit-liquid-underlay {
+  --kit-liquid-face: color-mix(in srgb, var(--primary) 28%, transparent);
+  --lg-drop-strength: 0.5;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.kit-search-results > .kit-liquid-underlay {
+  /* Keep text behind the dropdown from competing with the result labels. */
+  background-color: color-mix(in srgb, var(--card) 94%, var(--lg-glass));
+}
+
+.kit-graph-controls > .kit-liquid-underlay {
+  --kit-liquid-face: color-mix(in srgb, var(--card) 86%, transparent);
+}
+
 .kit-liquid-segments.lg-segmented {
   grid-auto-columns: minmax(0, 1fr);
   width: fit-content;
@@ -1158,3 +1199,17 @@ math-field.kit-math-input-compact::part(menu-toggle) { display: none; }
   [data-graph-expanded] .graph-workbench-body:not([data-expressions-open]) .graph-plot-panel { height: max(170px, calc(100dvh - 140px - var(--kit-math-keyboard-height, 0px))); }
 }
 .graph-tool-intro h1 { font-size: clamp(1.25rem, 2vw, 1.625rem); }
+
+[data-compact] .kit-tool-grid:not(.kit-featured-grid) {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr));
+  gap: .375rem;
+}
+[data-compact] .kit-tool-grid:not(.kit-featured-grid) :is(p, [data-slot="card-description"]) {display:none}
+[data-compact] .kit-tool-grid:not(.kit-featured-grid) > a {
+  display:flex; align-items:center; gap:.75rem; padding:.65rem;
+}
+[data-compact] .kit-tool-grid:not(.kit-featured-grid) > a > span {margin:0;width:2rem;height:2rem}
+@media (prefers-reduced-motion:no-preference) {
+  #kit-main > [data-compact], #kit-main [data-tool] {animation:kit-enter .16s ease-out}
+  @keyframes kit-enter {from {opacity:.65;transform:translateY(3px)}}
+}

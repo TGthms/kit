@@ -1,4 +1,5 @@
 "use client";
+import {SavedPreset} from "./saved-preset";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -109,6 +110,13 @@ export function CurrencyConverter({ namespace = "tools.currency-converter" }: { 
   const [edited, setEdited] = useState<EditedSide>("from");
   const [base, setBase] = useState("USD");
   const [quote, setQuote] = useState("EUR");
+  useEffect(()=>{
+    const params=new URLSearchParams(location.search);
+    const from=params.get("uf"),to=params.get("ut"),value=params.get("uv");
+    if(from && to && CURRENCIES.some(([code])=>code===from) && CURRENCIES.some(([code])=>code===to)){
+      queueMicrotask(()=>{setBase(from);setQuote(to);if(value && Number.isFinite(Number(value)))setSource(value)});
+    }
+  },[]);
   const hydrated = useHydrated();
   const storedRates = hydrated ? readCurrencyCache() : [];
   const [liveRates, setLiveRates] = useState<CachedRateRecord[] | null>(null);
@@ -235,6 +243,7 @@ export function CurrencyConverter({ namespace = "tools.currency-converter" }: { 
 
   return (
     <div className="space-y-5">
+      <SavedPreset name="currency" value={[base,quote]} valid={row=>row.length===2 && row.every(code=>CURRENCIES.some(([id])=>id===code))} apply={([a,b])=>{setBase(a);setQuote(b)}}/>
       <div className="grid gap-4 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         <div className="space-y-3">
           <Label htmlFor="currency-from-value">{text(t, "from", "From")}</Label>

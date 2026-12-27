@@ -1,4 +1,5 @@
 "use client";
+import {SavedPreset} from "./saved-preset";
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -232,6 +233,7 @@ function UnitConverter({
     }),
     [locale, options, t]
   );
+  const [restored,setRestored]=useState(false);
   const [source, setSource] = useState("1");
   const [edited, setEdited] = useState<EditedSide>("from");
   const [from, setFrom] = useState<UnitCode>(options[0].code);
@@ -252,23 +254,27 @@ function UnitConverter({
     const nextFrom = qFrom && options.some((option) => option.code === qFrom) ? (qFrom as UnitCode) : null;
     const nextTo = qTo && options.some((option) => option.code === qTo) ? (qTo as UnitCode) : null;
     queueMicrotask(() => {
+      setRestored(true);
       if (nextFrom) setFrom(nextFrom);
       if (nextTo) setTo(nextTo);
       if (qV !== null && qV !== "") {
-        setEdited("from");
+        setEdited(params.get("side") === "to" ? "to" : "from");
         setSource(qV);
       }
     });
   }, [category, options]);
   useEffect(() => {
+    if(!restored)return;
     const url = new URL(window.location.href);
     url.searchParams.set("uf", from);
     url.searchParams.set("ut", toCode);
     url.searchParams.set("uv", source);
+    if (edited === "to") url.searchParams.set("side", "to");
+    else url.searchParams.delete("side");
     url.searchParams.delete("to");
     url.searchParams.delete("v");
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
-  }, [from, source, toCode]);
+  }, [from, source, toCode, edited, restored]);
   const [rootFontSizePx, setRootFontSizePx] = useState("16");
   const [parentFontSizePx, setParentFontSizePx] = useState("16");
   const [dpi, setDpi] = useState("96");
@@ -426,6 +432,7 @@ function UnitConverter({
           </CardContent>
         </Card>
       ) : null}
+      <SavedPreset name={category} value={[from,toCode]} valid={row=>row.length===2 && row.every(code=>options.some(item=>item.code===code))} apply={([a,b])=>setPreset(a as UnitCode,b as UnitCode)}/>
       {presets.length ? (
         <div className="space-y-2">
           <p className="text-sm font-medium">{text(t, "presets", "Presets")}</p>

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { LiquidSurface } from "@/components/ui/liquid-surface";
 import { Slider } from "@/components/ui/slider";
 import {
   PanelLeftClose,
@@ -546,10 +547,11 @@ export function FunctionGrapher() {
           </aside>
           <div className="graph-plot-panel relative order-1 min-w-0 lg:order-2">
             <div
-              className="absolute start-3 top-3 z-10 inline-flex gap-1 rounded-xl border border-border/60 bg-card/95 p-1 shadow-sm"
+              className="kit-graph-controls absolute start-3 top-3 z-10 inline-flex gap-1 rounded-xl border border-border/60 bg-card/95 p-1 shadow-sm"
               role="group"
               aria-label={t("graphLabel")}
             >
+              <LiquidSurface />
               <Button
                 size="sm"
                 variant={!trace ? "secondary" : "ghost"}
@@ -575,7 +577,8 @@ export function FunctionGrapher() {
                 <span className="hidden sm:inline">{tg("trace")}</span>
               </Button>
             </div>
-            <div className="absolute end-3 top-3 z-10 flex flex-col gap-0.5 rounded-xl border border-border/60 bg-card/95 p-1 shadow-sm">
+            <div className="kit-graph-controls absolute end-3 top-3 z-10 flex flex-col gap-0.5 rounded-xl border border-border/60 bg-card/95 p-1 shadow-sm">
+              <LiquidSurface />
               <Button
                 size="icon"
                 variant="ghost"

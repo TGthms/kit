@@ -15,10 +15,12 @@ import {
 } from "@/lib/pwa/tab-bar";
 import { useHydrated } from "@/lib/react/hydrated";
 import { categories, getTool, type ToolCategory } from "@/lib/tools/registry";
-import { homeHref, parseCategoryPath } from "@/lib/navigation/routes";
+import { toolHref,homeHref, parseCategoryPath } from "@/lib/navigation/routes";
 import { isPlainNavigationClick } from "@/lib/navigation/intent";
 import { useLiquidGlassEnabled } from "@/lib/theme/liquid-glass";
 import { GlassBoundary } from "@/components/ui/glass-boundary";
+import {useFavoritesStore} from "@/stores/favorites-store";
+import { LiquidSurface } from "@/components/ui/liquid-surface";
 
 const LiquidTabBar = lazy(() => import("./liquid-glass-tab").then((module) => ({ default: module.LiquidTabBar })));
 
@@ -61,8 +63,15 @@ export function SideNav({ pathname }: { pathname: string }) {
   const tc = useTranslations("categories");
   const th = useTranslations("home");
   const category = activeCategory(pathname);
+  const [rail,setRail]=useState<HTMLElement|null>(null);
+  const [selected,setSelected]=useState<HTMLAnchorElement|null>(null);
+  const pill=useGlidingPill(rail,selected);
+  const favorites=useFavoritesStore(s=>s.ids);
+  const hydrated=useHydrated();
+  const tt=useTranslations("tools");
   return (
-    <nav className="flex flex-col gap-1" aria-label={t("tools")}>
+    <nav ref={setRail} className="relative flex flex-col gap-1" aria-label={t("tools")}>
+      {selected && <GlidingPill {...pill} hydrated={hydrated} className="rounded-xl bg-primary/10" />}
       {nav.map(({ href, key, icon: Icon }) => {
         const active = isActive(pathname, href);
         return (
@@ -71,19 +80,27 @@ export function SideNav({ pathname }: { pathname: string }) {
             href={href}
             data-pressable
             data-restore-scroll
+            ref={active?setSelected:undefined}
             aria-current={active ? (pathname.replace(/\/$/, "") === href.replace(/\/$/, "") ? "page" : "location") : undefined}
             className={cn(
               "nav-item flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium pressable-soft",
               active
-                ? "bg-primary/12 text-primary"
+                ? "kit-sidebar-selection relative text-[#00498f] dark:text-[#a3d5ff]"
                 : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"
             )}
           >
+            {active && <LiquidSurface desktopOnly />}
             <Icon className="h-[18px] w-[18px] shrink-0" aria-hidden />
             {t(key)}
           </Link>
         );
       })}
+      {hydrated && favorites.length>0 && <div className="ms-3 border-s border-border ps-2">
+        {favorites.slice(0,4).map(id=>{
+          const tool=getTool(id);
+          return tool && <Link key={id} href={toolHref(tool.id,"/favorites")} className="block truncate rounded-lg px-2 py-2 text-sm text-muted-foreground hover:bg-secondary">{tt(tool.id+".name")}</Link>
+        })}
+      </div>}
       <div className="mt-3 border-t border-border/60 pt-3">
         <p className="mb-2 px-3 text-xs font-semibold text-muted-foreground">{th("categories")}</p>
         <ul className="space-y-0.5">

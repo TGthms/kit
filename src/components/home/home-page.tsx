@@ -21,6 +21,10 @@ import { homeHref, parseCategoryPath, rewriteCategoryQuery, toolHref } from "@/l
 import { useLegacyCategory } from "@/lib/navigation/address";
 import { Link, usePathname } from "@/lib/i18n/navigation";
 import { searchTools } from "@/lib/tools/search";
+import {Availability,useShortlist} from "@/components/layout/tool-availability";
+import {InstantAnswer,useInstant,prioritize} from "@/components/layout/instant-answer";
+import {sanitizeFavoriteIds} from "@/stores/favorites-store";
+import {lazy} from "react";
 import { Input } from "@/components/ui/input";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/layout/page-header";
@@ -39,6 +43,7 @@ import { greetingSearchFromLocation, overlayGreetingDate, readGreetingPreview, v
 import { getNewYearCardState, nextNewYearTickMs, NEW_YEAR_FIREWORKS_MS, shouldBurstNewYearFireworks, shouldPlayNewYearFireworks, type NewYearCardState } from "@/lib/home/new-year";
 import type { SubtitleMotion } from "@/lib/home/subtitle-motion";
 
+const DropActions=lazy(()=>import("./drop-actions"));
 const categoryMeta: Record<
   ToolCategory,
   { icon: typeof FileText; tint: string; ring: string }
@@ -152,7 +157,7 @@ function ToolCard({
             <Icon className="h-5 w-5" aria-hidden />
           </span>
           <div className={cn("min-w-0 flex-1", showFavorite && "pe-5")}>
-            <CardTitle className="text-[15px] leading-snug tracking-[-0.012em]">{name}</CardTitle>
+            <CardTitle className="text-[15px] leading-snug tracking-[-0.012em]">{name}</CardTitle><Availability id={toolId}/>
             <CardDescription className="mt-1.5 line-clamp-2 type-caption text-muted-foreground">
               {description}
             </CardDescription>
@@ -291,22 +296,44 @@ function HomePageInner() {
   const query = q.trim().toLowerCase();
   const isSearching = query.length > 0;
 
-  const searchResults = useMemo(() => searchTools(tools.map((tool) => ({
+  const instant=useInstant(q);
+  const shortlist=useShortlist();
+  const recent=hydrated?shortlist.filter(item=>!favIds.includes(item.id)).slice(0,4):[];
+  const [customize,setCustomize]=useState(false);
+  const [drop,setDrop]=useState<File[]>([]);
+  const [layout,setLayout]=useState({featured:featuredToolIds,compact:false,recent:true});
+  const updateLayout=(next:typeof layout)=>{
+    setLayout(next);
+    try{localStorage.setItem("kit-home-layout",JSON.stringify(next))}catch{/* session only */}
+  };
+  useEffect(()=>{
+    try{
+      const saved=JSON.parse(localStorage.getItem("kit-home-layout")??"null");
+      if(!saved)return;
+      const ids=sanitizeFavoriteIds(saved.featured) as ToolId[];
+      queueMicrotask(()=>setLayout({featured:ids.length===featuredToolIds.length? ids:featuredToolIds,compact:saved.compact===true,recent:saved.recent!==false}));
+    }catch{/* use defaults */}
+  },[]);
+  const matches = useMemo(() => searchTools(tools.map((tool) => ({
     item: tool, id: tool.id, name: tt(`${tool.id}.name`),
     keywords: tt(`${tool.id}.keywords`), description: tt(`${tool.id}.description`),
     category: tc(tool.category),
   })), q), [q, tt, tc]);
+  const searchResults=useMemo(()=>prioritize(matches,instant?.id),[matches,instant]);
   const categoryTools = useMemo(() =>
     (isSearching ? searchResults : tools).filter((tool) => tool.category === selectedCat),
     [isSearching, searchResults, selectedCat]);
 
-  const pinned = tools.filter((x) => favIds.includes(x.id));
+  const pinned = favIds.flatMap(id=>tools.find(x=>x.id===id)??[]);
   const showCategories = !isSearching && !selectedCat;
   const showCategoryTools = selectedCat !== null;
   const showGlobalSearch = isSearching && !selectedCat;
   const showGreetingBlock = showCategories || showGlobalSearch || showPreviewGreeting;
   return (
-    <div className="space-y-7 sm:space-y-9">
+    <div className="space-y-7 sm:space-y-9" data-compact={layout.compact || undefined}
+       onDragOver={event=>{if(event.dataTransfer.types.includes("Files"))event.preventDefault()}}
+       onDrop={event=>{if(event.dataTransfer.files.length){event.preventDefault();setDrop(Array.from(event.dataTransfer.files))}}}>
+      {drop.length>0 && <Suspense fallback={<PageLoader/>}><DropActions files={drop} close={()=>setDrop([])}/></Suspense>}
       <NewYearFireworks continuous={fireworksOn} burst={fireworksBurst} durationMs={fireworksDuration} />
       {newYear ? (
         <NewYearCard
@@ -367,6 +394,7 @@ function HomePageInner() {
         </section>
       )}
 
+      {showCategories && layout.recent && recent.length>0 && <section className="space-y-2"><h2 className="type-caption">{t("recent")}</h2><div className="flex flex-wrap gap-2">{recent.map(item=><Link className="rounded-full bg-secondary px-4 py-2 text-sm" key={item.id} href={toolHref(item.id)}>{tt(item.id+".name")}<Availability id={item.id}/></Link>)}</div></section>}
       {showCategories && pinned.length > 0 && (
         <section className="space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
@@ -383,7 +411,7 @@ function HomePageInner() {
                         <Icon className="h-5 w-5" />
                       </span>
                       <CardTitle className="truncate text-sm font-medium tracking-[-0.01em]">
-                        {tt(`${tool.id}.name`)}
+                        {tt(`${tool.id}.name`)}<Availability id={tool.id}/>
                       </CardTitle>
                     </CardHeader>
                   </Card>
@@ -396,11 +424,24 @@ function HomePageInner() {
 
       {showCategories && (
         <section className="space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-            {t("featured")}
-          </h2>
+          <div className="flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">{t("featured")}</h2>
+            <button type="button" aria-expanded={customize} className="min-h-10 px-2 text-sm text-primary" onClick={()=>setCustomize(value=>!value)}>{customize?tcommon("done"):tcommon("options")}</button>
+          </div>
+          {customize && <div className="rounded-2xl border bg-card p-4 text-sm">
+            <div className="my-3 flex flex-wrap gap-4">
+              <label><input type="checkbox" checked={layout.recent} onChange={e=>updateLayout({...layout,recent:e.target.checked})}/> {t("recent")}</label>
+              <label><input type="checkbox" checked={layout.compact} onChange={e=>updateLayout({...layout,compact:e.target.checked})}/> {t("categories")} · ☰</label>
+              <button className="text-primary" onClick={()=>updateLayout({featured:featuredToolIds,compact:false,recent:true})}>{tcommon("reset")}</button>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{layout.featured.map((id,index)=><select key={index} className="min-h-11 min-w-0 rounded-xl border bg-card px-2" value={id} aria-label={t("featured")+" "+(index+1)} onChange={e=>{
+              const choice=e.target.value as ToolId;
+              const featured=layout.featured.map(item=>item===choice?id:item);
+              featured[index]=choice;updateLayout({...layout,featured});
+            }}>{tools.map(item=><option key={item.id} value={item.id}>{tt(item.id+".name")}</option>)}</select>)}</div>
+          </div>}
           <div className="kit-featured-grid kit-tool-grid grid grid-cols-2 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredToolIds.map((id, featuredIndex) => {
+            {layout.featured.map((id, featuredIndex) => {
               const tool = tools.find((x) => x.id === id);
               if (!tool) return null;
               const Icon = tool.icon;
@@ -413,7 +454,7 @@ function HomePageInner() {
                       </span>
                       <div className="min-w-0">
                         <CardTitle className="line-clamp-2 text-sm font-medium tracking-[-0.01em]">
-                          {tt(`${id}.name`)}
+                          {tt(`${id}.name`)}<Availability id={id}/>
                         </CardTitle>
                         <CardDescription className="mt-0.5 hidden text-xs sm:line-clamp-2">
                           {tt(`${id}.description`)}
@@ -550,6 +591,7 @@ function HomePageInner() {
               ({searchResults.length})
             </span>
           </h2>
+          {instant?.answer && <InstantAnswer answer={instant.answer}/>}
           {searchResults.length === 0 ? (
             <p className="type-body text-muted-foreground">{t("noResults")}</p>
           ) : (
@@ -563,6 +605,7 @@ function HomePageInner() {
                   <ToolCard
                     toolId={tool.id}
                     category={tc(tool.category)}
+                    href={toolHref(tool.id)+(instant?.id===tool.id && instant.params?"&"+instant.params:"")}
                     fromHref="/"
                     icon={tool.icon}
                     name={tt(`${tool.id}.name`)}

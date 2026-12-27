@@ -1,5 +1,55 @@
 import { expect, test } from "@playwright/test";
 
+test("desktop glass surfaces preserve search, navigation, and graph controls", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("en/settings/");
+  const selection = page.locator(".kit-sidebar-selection > .lg-glass");
+  const headerGlass = page.locator(".kit-header-controls > .lg-glass");
+  const desktopSearch = page.locator(".kit-sidebar").getByRole("combobox", { name: "Search tools…" });
+  await expect(headerGlass).toBeVisible();
+  await expect(selection.locator("..")).toHaveAttribute("aria-current", "page");
+  await expect(selection).toHaveCSS("pointer-events", "none");
+  await page.getByRole("slider", { name: "Glass transparency" }).press("ArrowRight");
+  await expect(headerGlass).toHaveCSS("--lg-transparency", "0.51");
+
+  await desktopSearch.fill("function grapher");
+  const results = page.locator(".kit-search-results");
+  await expect(results.locator(":scope > .lg-glass")).toBeVisible();
+  await expect(desktopSearch).toBeFocused();
+  await desktopSearch.press("ArrowDown");
+  await desktopSearch.press("Enter");
+  await expect(page).toHaveURL(/\/en\/tools\/function-grapher\/\?from=/);
+  await expect(selection.locator("..")).toHaveAttribute("aria-current", "location");
+  await expect(page.locator(".kit-graph-controls > .lg-glass")).toHaveCount(2);
+  await page.getByRole("button", { name: "Trace coordinates" }).click();
+  await expect(page.getByRole("button", { name: "Trace coordinates" })).toHaveAttribute("aria-pressed", "true");
+  const ticks = page.getByRole("application", { name: "Interactive function graph" }).locator("text");
+  const tickLabels = await ticks.allTextContents();
+  expect(tickLabels.length).toBeGreaterThan(0);
+  const zoom = page.getByRole("button", { name: "Zoom in" });
+  await zoom.press("Enter");
+  await expect.poll(() => ticks.allTextContents()).not.toEqual(tickLabels);
+  await page.emulateMedia({ contrast: "more" });
+  await expect(page.locator(".kit-graph-controls > .lg-glass")).toHaveCount(0);
+  await expect(zoom).toBeFocused();
+  await page.emulateMedia({ contrast: "no-preference" });
+  await expect(page.locator(".kit-graph-controls > .lg-glass")).toHaveCount(2);
+  await expect(zoom).toBeFocused();
+
+  await page.goBack();
+  const style = page.getByRole("button", { name: "Interface style: Liquid Glass", exact: true });
+  await style.press("Enter");
+  await page.getByRole("menuitemradio", { name: "Classic" }).press("Enter");
+  await expect(headerGlass).toHaveCount(0);
+  await expect(selection).toHaveCount(0);
+  await desktopSearch.fill("function grapher");
+  await expect(results.locator(":scope > .lg-glass")).toHaveCount(0);
+  await desktopSearch.press("Enter");
+  await expect(page).toHaveURL(/\/en\/tools\/function-grapher\/\?from=/);
+  await expect(page.locator(".kit-graph-controls > .lg-glass")).toHaveCount(0);
+  await page.getByRole("button", { name: "Zoom in" }).press("Enter");
+});
+
 test("default glass preserves mobile navigation and persists the shared transparency", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("en/settings/");
